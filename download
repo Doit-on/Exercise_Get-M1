@@ -28,3 +28,8 @@ scratch/
 *.tmp
 *.bak
 .system_generated/
+# PDPA Guard: Never commit real student rosters to public GitHub
+*.xlsx
+*.xls
+*ชื่อนักเรียน*
+*รายชื่อนักเรียน*

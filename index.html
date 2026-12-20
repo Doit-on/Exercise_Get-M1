@@ -2,22 +2,26 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com;">
   <title>Get INVOLVED! ม.1 - แบบฝึกหัดภาษาอังกฤษออนไลน์ (ทวพ.)</title>
-  <link rel="icon" type="image/png" href="assets/twp-logo.png">
+  <link rel="icon" type="image/png" href="assets/twp-logo.png?v=2.1.0">
   <meta name="description" content="ระบบแบบฝึกหัดภาษาอังกฤษออนไลน์ Get INVOLVED! ม.1 สำนักพิมพ์ไทยวัฒนาพานิช (TWP)">
   <meta property="og:title" content="Get INVOLVED! ม.1 - แบบฝึกหัดภาษาอังกฤษออนไลน์ (ทวพ.)">
   <meta property="og:description" content="ระบบแบบฝึกหัดภาษาอังกฤษออนไลน์ ม.1 พร้อมระบบออกเกียรติบัตรอิเล็กทรอนิกส์ (E-Certificate) อัตโนมัติ">
-  <meta property="og:image" content="assets/twp-logo.png">
+  <meta property="og:image" content="assets/twp-logo.png?v=2.1.0">
 
   
   <!-- Google Fonts: Prompt & Sarabun -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&family=Source+Code+Pro:wght@500;600;700&display=swap" rel="stylesheet">
   
     <!-- SheetJS (Excel Parser) for Teacher Import -->
-  <script src="assets/xlsx.full.min.js"></script>
+  <script src="assets/config.js?v=2.1.0"></script>
+  <script src="assets/units-data.js?v=2.1.0"></script>
+  <script src="assets/gas-client.js?v=2.1.0"></script>
+  <script src="assets/xlsx.full.min.js?v=2.1.0"></script>
   <script>
     if (typeof XLSX === 'undefined') {
       document.write('<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"><\/script>');
@@ -42,8 +46,9 @@
             }
           },
           fontFamily: {
-            prompt: ['Prompt', 'sans-serif'],
-            sarabun: ['Sarabun', 'sans-serif']
+            sarabun: ['Sarabun', 'sans-serif'],
+            prompt: ['Sarabun', 'sans-serif'],
+            mono: ['Source Code Pro', 'monospace']
           }
         }
       }
@@ -52,7 +57,8 @@
   
   <style>
     body {
-      font-family: 'Prompt', 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+      padding-bottom: env(safe-area-inset-bottom);
       -webkit-tap-highlight-color: transparent;
       text-rendering: optimizeLegibility;
     }
@@ -106,7 +112,7 @@
       <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('landing')">
         <!-- TWP Logo -->
         <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white border border-slate-200 flex items-center justify-center overflow-hidden shadow-sm flex-shrink-0 p-1">
-          <img src="assets/twp-logo.png" alt="ทวพ." class="w-full h-full object-contain" onerror="this.outerHTML='<span class=\'text-blue-700 font-extrabold text-sm\'>ทวพ</span>'">
+          <img src="assets/twp-logo.png?v=2.1.0" alt="ทวพ." class="w-full h-full object-contain" onerror="this.outerHTML='<span class=\'text-blue-700 font-extrabold text-sm\'>ทวพ</span>'">
         </div>
         
         <!-- Get Involved Logo / Title -->
@@ -115,7 +121,7 @@
             <span class="font-extrabold text-twp-700 text-lg sm:text-xl tracking-tight leading-none">Get INVOLVED!</span>
             <span class="bg-blue-100 text-blue-800 text-xs font-bold px-2 py-0.5 rounded-full">ม.1</span>
             <!-- Version Badge -->
-            <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2 py-0.5 rounded-md border border-emerald-300">v2.0.0</span>
+            <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2 py-0.5 rounded-md border border-emerald-300">v2.1.0 (2026-12-20)</span>
           </div>
           <p class="text-xs sm:text-sm text-slate-500 font-normal truncate mt-0.5">
             แบบฝึกหัดภาษาอังกฤษออนไลน์ (สำนักพิมพ์ไทยวัฒนาพานิช - TWP)
@@ -165,13 +171,22 @@
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1 text-center sm:text-left">
       <div class="flex items-center gap-2">
         <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span class="font-medium">ระบบพร้อมใช้งานออนไลน์</span>
+        <span id="startupHealthBadge" class="font-semibold">🟢 พร้อมทำงาน (v2.1.0)</span>
+        <span id="offlineQueueCount" class="hidden px-2 py-0.5 rounded-full bg-amber-500/25 text-amber-100 text-[11px] font-bold"></span>
         <span class="text-blue-300">|</span>
         <span id="liveDateTimeDisplay" class="font-semibold text-white">กำลังโหลดวันที่...</span>
       </div>
       <div class="text-[11px] sm:text-xs text-blue-200">
         Google Sheets Cloud Database • Auto-Sync Active
       </div>
+    </div>
+  </div>
+
+    <!-- Version Soft Refresh Banner (SEMVER-COMPARE) -->
+  <div id="versionUpdateBanner" class="hidden bg-amber-50 border-b border-amber-200 text-amber-950 px-4 py-2 text-xs sm:text-sm">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <span id="versionUpdateText" class="font-semibold">พบระบบเวอร์ชันใหม่พร้อมใช้งาน</span>
+      <button type="button" onclick="window.location.reload()" class="px-3 py-1.5 min-h-[36px] bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl text-xs transition">อัปเดตและรีเฟรชทันที</button>
     </div>
   </div>
 
@@ -662,7 +677,7 @@
         <form onsubmit="handleStudentLoginSubmit(event)" class="space-y-3.5">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">อีเมลนักเรียน (Email ที่ลงทะเบียนไว้) <span class="text-rose-500">*</span></label>
-            <input type="email" id="inputLoginEmail" required oninput="onStudentLoginEmailInput(this.value)" placeholder="กรอกอีเมลของคุณ เช่น sawaddeeja020856@gmail.com" class="w-full px-4 py-3 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:bg-white focus:outline-none">
+            <input type="email" id="inputLoginEmail" required oninput="onStudentLoginEmailInput(this.value)" placeholder="กรอกอีเมลของคุณ เช่น student@example.com" class="w-full px-4 py-3 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:bg-white focus:outline-none">
             
             <!-- Real-time Student Identity Match Banner -->
             <div id="loginEmailMatchBanner" class="mt-2 p-3 bg-emerald-50 border border-emerald-300 rounded-xl text-xs text-emerald-900 hidden transition-all">
@@ -697,6 +712,12 @@
         <div class="text-center pt-2 text-xs text-slate-500">
           ยังไม่มีบัญชีในระบบ? <button onclick="switchStudentAuthTab('register')" class="text-blue-600 font-bold hover:underline">ลงทะเบียนที่นี่</button> หรือ <button onclick="switchStudentAuthTab('guest')" class="text-slate-600 font-bold hover:underline">ทดลองใช้งานแบบ Guest</button>
         </div>
+        <div class="pt-2 border-t border-slate-100 flex flex-col items-center gap-1.5 text-center">
+          <button type="button" onclick="openPdpaModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition">
+            <span>🔒</span><span>มาตรฐานคุ้มครองข้อมูลส่วนบุคคล (PDPA)</span>
+          </button>
+          <p class="text-[11px] text-slate-500">ระบบไม่มีนโยบายขอเลขบัตรประชาชนหรือเลขบัญชีธนาคาร</p>
+        </div>
       </div>
 
       <!-- TAB 2: REGISTER -->
@@ -708,7 +729,7 @@
         <form onsubmit="handleStudentRegisterSubmit(event)" class="space-y-3">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">ชื่อ - นามสกุล <span class="text-rose-500">*</span></label>
-            <input type="text" id="inputRegName" required placeholder="เช่น ด.ช. ศักดิ์ดา มุ่งมั่น" class="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none">
+            <input type="text" id="inputRegName" required placeholder="กรอกชื่อ-นามสกุลของคุณ" class="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none">
           </div>
 
           <div>
@@ -825,7 +846,7 @@
         <form onsubmit="handleGuestProfileSubmit(event)" class="space-y-3">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">ชื่อ - นามสกุล <span class="text-rose-500">*</span></label>
-            <input type="text" id="inputGuestName" required placeholder="เช่น ด.ช. ศักดิ์ดา มุ่งมั่น" class="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none">
+            <input type="text" id="inputGuestName" required placeholder="กรอกชื่อ-นามสกุลของคุณ" class="w-full px-3.5 py-2.5 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none">
           </div>
 
           <div>
@@ -888,7 +909,7 @@
 
         <div class="pt-2 text-center border-t border-slate-100 mt-2">
           <button type="button" onclick="openGasCodeModal()" class="text-xs text-blue-600 hover:text-blue-800 hover:underline inline-flex items-center gap-1 font-semibold">
-            <span>📜</span> ดูโค้ด Google Apps Script (v2.0)
+            <span>📜</span> ดูโค้ด Google Apps Script (v2.1.0)
           </button>
         </div>
       </div>
@@ -1288,7 +1309,7 @@
         <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 sm:p-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2">
             <div>
-              <h4 class="font-bold text-xs sm:text-sm text-blue-900">📄 โค้ด Google Apps Script v2.0 (สำหรับ Google Sheet)</h4>
+              <h4 class="font-bold text-xs sm:text-sm text-blue-900">📄 โค้ด Google Apps Script v2.1.0 (สำหรับ Google Sheet)</h4>
               <p class="text-xs text-blue-700 mt-0.5">เชื่อมต่อ 4 ชีต (Students_DB, Scores_Log, Certificates, Teacher_Config) &amp; ออกเกียรติบัตร</p>
             </div>
             <div class="flex items-center gap-2">
@@ -1434,7 +1455,7 @@
           <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-base">💬</div>
           <div>
             <h3 class="font-bold text-sm sm:text-base text-slate-800">ส่งข้อเสนอแนะถึงนักเรียน (2-Way Feedback)</h3>
-            <p id="tfTargetStudent" class="text-xs text-slate-500">นักเรียน: ด.ช. ศักดิ์ดา มุ่งมั่น</p>
+            <p id="tfTargetStudent" class="text-xs text-slate-500">นักเรียน: -</p>
           </div>
         </div>
         <button onclick="closeTeacherFeedbackModal()" class="text-slate-400 hover:text-slate-600 p-1">
@@ -1514,7 +1535,7 @@
             📜
           </div>
           <div>
-            <h3 class="font-extrabold text-base sm:text-lg text-slate-800">โค้ด Google Apps Script (v2.0)</h3>
+            <h3 class="font-extrabold text-base sm:text-lg text-slate-800">โค้ด Google Apps Script (v2.1.0)</h3>
             <p class="text-xs text-slate-500">สำหรับคัดลอกไปวางใน Google Sheets (Extensions > Apps Script)</p>
           </div>
         </div>
@@ -1562,19 +1583,51 @@
     </button>
   </div>
 
+
+  <!-- ================= PDPA PRIVACY NOTICE MODAL (PDPA-UI-MINIMIZE) ================= -->
+  <div id="pdpaPrivacyModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="pdpaModalTitle">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-7 shadow-2xl relative space-y-4">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl flex-shrink-0">🔒</span>
+          <div>
+            <h3 id="pdpaModalTitle" class="font-bold text-base sm:text-lg text-slate-800">นโยบายคุ้มครองข้อมูลส่วนบุคคล (PDPA)</h3>
+            <p class="text-xs text-slate-500">บริษัท สำนักพิมพ์ ไทยวัฒนาพานิช จำกัด (TWP nex)</p>
+          </div>
+        </div>
+        <button type="button" onclick="closePdpaModal()" class="p-2 min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-xl transition" aria-label="ปิดหน้าต่าง PDPA">✕</button>
+      </div>
+      <div class="space-y-3 text-sm text-slate-600 leading-relaxed">
+        <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm font-semibold">
+          🛡️ <strong>คำเตือนความปลอดภัย:</strong> ระบบไม่มีนโยบายขอเลขบัตรประชาชนหรือเลขบัญชีธนาคาร ห้ามกรอกข้อมูลทางการเงินหรือเลขบัตรประชาชนในระบบนี้โดยเด็ดขาด
+        </div>
+        <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm">
+          <li><strong>วัตถุประสงค์การจัดเก็บ:</strong> เก็บเฉพาะ ชื่อ-นามสกุล โรงเรียน ระดับชั้น และอีเมล เพื่อบันทึกคะแนนแบบฝึกหัดและออกเกียรติบัตรอิเล็กทรอนิกส์ (E-Certificate) เท่านั้น</li>
+          <li><strong>การจัดเก็บแบบจำกัดสิทธิ์:</strong> ข้อมูลจัดเก็บในฐานข้อมูล Google Sheets ที่จำกัดสิทธิ์การเข้าถึงเฉพาะผู้สอนและผู้ดูแลระบบเท่านั้น ไม่มีการฝังรายชื่อนักเรียนไว้ในโค้ดหน้าเว็บไซต์สาธารณะ</li>
+          <li><strong>สิทธิของเจ้าของข้อมูล:</strong> นักเรียนหรือผู้ปกครองสามารถติดต่อครูผู้สอนเพื่อขอแก้ไข ลบ หรือเพิกถอนข้อมูลได้ตลอดเวลา</li>
+        </ul>
+      </div>
+      <div class="pt-2 flex justify-end">
+        <button type="button" onclick="closePdpaModal()" class="px-5 py-2.5 min-h-[44px] bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm rounded-xl transition">รับทราบ</button>
+      </div>
+    </div>
+  </div>
+
   <!-- FOOTER -->
   <footer class="bg-white border-t border-slate-200 py-6 px-4 mt-auto">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-500">
       <div class="flex items-center gap-2">
-        <img src="assets/twp-logo.png" alt="TWP" class="w-7 h-7 object-contain" onerror="this.style.display='none'">
+        <img src="assets/twp-logo.png?v=2.1.0" alt="TWP nex" class="h-6 w-auto object-contain" onerror="this.style.display='none'">
         <span>บริษัท สำนักพิมพ์ ไทยวัฒนาพานิช จำกัด (TWP) &copy; 2026 สงวนลิขสิทธิ์</span>
       </div>
       <div class="flex items-center gap-3 text-slate-400 flex-wrap justify-center">
         <span>Get INVOLVED! Student Workbook System</span>
         <span>•</span>
-        <span class="font-mono text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">Version 2.0.0</span>
+        <span class="font-mono text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">v2.1.0 (2026-12-20)</span>
         <span>•</span>
-        <span>GitHub Pages Ready</span>
+        <button type="button" onclick="openPdpaModal()" class="inline-flex items-center gap-1 text-emerald-700 hover:text-emerald-900 font-bold underline">🔒 นโยบาย PDPA</button>
+        <span>•</span>
+        <span>ENT-TWP</span>
       </div>
     </div>
   </footer>
@@ -1585,1183 +1638,12 @@
      * Data Model & Exercise Content for Units 5 - 8
      * Full curriculum verified from official worksheets & keys
      */
-    const APP_VERSION = "v2.0.0";
+    const APP_CFG = window.TWP_APP_CONFIG || {};
+    const APP_VERSION = APP_CFG.APP_VERSION || "v2.1.0";
+    const APP_UPDATED = APP_CFG.APP_UPDATED || "2026-12-20";
+    const ENTITY_ID = APP_CFG.ENTITY_ID || "ENT-TWP";
+    const UNITS_DATA = window.UNITS_DATA || {};
 
-    /**
-     * =========================================================================
-     * INITIAL REGISTERED STUDENTS DATABASE (PRE-LOADED FROM ENROLLMENT ROSTER)
-     * 53 นักเรียน ม.1 - ม.6 ที่ลงทะเบียนในโครงการ (อ้างอิงจากเอกสาร PDF)
-     * =========================================================================
-     */
-    const INITIAL_STUDENTS_LIST = [
-  {
-    "studentId": "STD-001",
-    "name": "พุฒิภัทร สิงห์บุตรดี",
-    "email": "sawaddeeja020856@gmail.com",
-    "gender": "ชาย",
-    "age": "13",
-    "gradeClass": "ม.1",
-    "school": "รร.เมืองกระบี่",
-    "province": "กระบี่"
-  },
-  {
-    "studentId": "STD-002",
-    "name": "ด.ช.ปัณณ์ ปณกร",
-    "email": "punnawit060257@gmail.com",
-    "gender": "ชาย",
-    "age": "12",
-    "gradeClass": "ม.1",
-    "school": "โรงเรียนเมืองกระบี่",
-    "province": "กระบี่"
-  },
-  {
-    "studentId": "STD-003",
-    "name": "ด.ญ.ณัฐนิชา บุญปลอด",
-    "email": "natnichabunplod470@gmail.com",
-    "gender": "หญิง",
-    "age": "13",
-    "gradeClass": "ม.1",
-    "school": "โรงเรียนเมืองกระบี่",
-    "province": "กระบี่"
-  },
-  {
-    "studentId": "STD-004",
-    "name": "ด.ญ นวนิดา เจริญพร",
-    "email": "tusdsannee3212@gmail.com",
-    "gender": "หญิง",
-    "age": "12",
-    "gradeClass": "ม.1",
-    "school": "โรงเรียนเมือง",
-    "province": "กระบี่"
-  },
-  {
-    "studentId": "STD-005",
-    "name": "ด.ญ.ปัณณภัสร์ เพชรแขก",
-    "email": "chanyanuch2527@gmail.com",
-    "gender": "หญิง",
-    "age": "13",
-    "gradeClass": "ม.1",
-    "school": "เมืองกระบี่",
-    "province": "กระบี่"
-  },
-  {
-    "studentId": "STD-006",
-    "name": "จิรัตน์กาล นาควิลัย",
-    "email": "ciratntikalnakhwilay@gmail.com",
-    "gender": "หญิง",
-    "age": "12",
-    "gradeClass": "ม.1",
-    "school": "โรงเรียนเมืองกระบี่",
-    "province": "กระบี่"
-  },
-  {
-    "studentId": "STD-007",
-    "name": "ด.ญ.กุลทณพัชร์ ทิพย์มงคล",
-    "email": "jaonai1153@hotmail.com",
-    "gender": "หญิง",
-    "age": "12",
-    "gradeClass": "ม.1",
-    "school": "โรงเรียนเมืองกระบี่",
-    "province": "กระบี่"
-  },
-  {
-    "studentId": "STD-008",
-    "name": "Phattarawadee Petchkerd",
-    "email": "Phattarawadee@gmail.com",
-    "gender": "หญิง",
-    "age": "12",
-    "gradeClass": "ม.1",
-    "school": "Muangkrabi School",
-    "province": "กระบี่"
-  },
-  {
-    "studentId": "STD-009",
-    "name": "ด.ญ.ธนัชชา ถ่ายย้วนกุล",
-    "email": "thanutcha.tai6486@ndlp.go.th",
-    "gender": "หญิง",
-    "age": "13",
-    "gradeClass": "ม.1",
-    "school": "เมืองกระบี่",
-    "province": "กระบี่"
-  },
-  {
-    "studentId": "STD-010",
-    "name": "ภูริชชญา เนาวรัตน์",
-    "email": "Mikixdnoobztv@gmail.com",
-    "gender": "หญิง",
-    "age": "13",
-    "gradeClass": "ม.1",
-    "school": "เมืองกระบี่",
-    "province": "กระบี่"
-  },
-  {
-    "studentId": "STD-011",
-    "name": "ด.ช ธนภัทร คงสีลัง",
-    "email": "tonnum650@gmail.com",
-    "gender": "ชาย",
-    "age": "12",
-    "gradeClass": "ม.1",
-    "school": "โรงเรียนเมืองกระบี่",
-    "province": "กระบี่"
-  },
-  {
-    "studentId": "STD-012",
-    "name": "ด.ญ.ณพัชชนันท์ สิงห์อุไร",
-    "email": "naphatchanansingurai@gmail.com",
-    "gender": "หญิง",
-    "age": "12",
-    "gradeClass": "ม.1",
-    "school": "โรงเรียนบดินทรเดชา (สิงห์ สิงหเสนี) 2",
-    "province": "กรุงเทพมหานคร"
-  },
-  {
-    "studentId": "STD-013",
-    "name": "ด.ช.พุฒิพัชร์ เพ็ชรจำรัส",
-    "email": "puttisa22@gmail.com",
-    "gender": "ชาย",
-    "age": "12",
-    "gradeClass": "ม.1",
-    "school": "โรงเรียนสาวิทยา",
-    "province": "กรุงเทพมหานคร"
-  },
-  {
-    "studentId": "STD-014",
-    "name": "ด.ช.จารุกิตติ์ แสนบุญรัตน์",
-    "email": "phupha02022555@gmail.com",
-    "gender": "ชาย",
-    "age": "12",
-    "gradeClass": "ม.1",
-    "school": "โรงเรียนปะกงพิทยาคม",
-    "province": "พังงา"
-  },
-  {
-    "studentId": "STD-015",
-    "name": "จารุกิตติ์ แสนบุญรัตน์",
-    "email": "phupha02022555",
-    "gender": "ชาย",
-    "age": "12",
-    "gradeClass": "ม.1",
-    "school": "โรงเรียนปะกงพิทยาคม",
-    "province": "พังงา"
-  },
-  {
-    "studentId": "STD-016",
-    "name": "ด.ช.พีรศุภ รักมิตร",
-    "email": "rphirsuph@gmail.com",
-    "gender": "ชาย",
-    "age": "12",
-    "gradeClass": "ม.1",
-    "school": "โรงเรียนเมืองกระบี่",
-    "province": "สระบุรี"
-  },
-  {
-    "studentId": "STD-017",
-    "name": "ด.ญ.ปุณณดา โกละกะ",
-    "email": "punndakolaka351@gmail.com",
-    "gender": "หญิง",
-    "age": "12",
-    "gradeClass": "ม.1",
-    "school": "สุราษฎร์พิทยา",
-    "province": "สุราษฎร์ธานี"
-  },
-  {
-    "studentId": "STD-018",
-    "name": "ปุณณพัทธ ชูเพชร์",
-    "email": "Punn3101@gmail.com",
-    "gender": "ชาย",
-    "age": "12",
-    "gradeClass": "ม.1",
-    "school": "สุราษฎร์พิทยา",
-    "province": "สุราษฎร์ธานี"
-  },
-  {
-    "studentId": "STD-019",
-    "name": "ด.ญ ปิยฐดา โปยขุนทด",
-    "email": "mamew1025@gmail.com",
-    "gender": "หญิง",
-    "age": "14",
-    "gradeClass": "ม.2",
-    "school": "โรงเรียนโชคชัยสามัคคี",
-    "province": "นครราชสีมา"
-  },
-  {
-    "studentId": "STD-020",
-    "name": "ด.ญ.พลอยชมพู บุดดาแพน",
-    "email": "Phoychomphu10@gmail.com",
-    "gender": "หญิง",
-    "age": "14",
-    "gradeClass": "ม.2",
-    "school": "โรงเรียนโชคชัยสามัคคี",
-    "province": "นครราชสีมา"
-  },
-  {
-    "studentId": "STD-021",
-    "name": "พิชญธิดา ครองยศ",
-    "email": "Phichayathida1002@gmail.com",
-    "gender": "หญิง",
-    "age": "14",
-    "gradeClass": "ม.2",
-    "school": "โกสุมวิทยาสรรค์",
-    "province": "มหาสารคาม"
-  },
-  {
-    "studentId": "STD-022",
-    "name": "พิชญดา อรุณรุ่งก้าวไกล",
-    "email": "fahsai240855@gmail.com",
-    "gender": "หญิง",
-    "age": "14",
-    "gradeClass": "ม.2",
-    "school": "โกสุมวิทยาสรรค์",
-    "province": "มหาสารคาม"
-  },
-  {
-    "studentId": "STD-023",
-    "name": "ธมนวรรณ ดวงกางใต้",
-    "email": "nxngmaprang56@gmail.com",
-    "gender": "หญิง",
-    "age": "14",
-    "gradeClass": "ม.2",
-    "school": "โรงเรียนโกสุมวิทยาสรรค์",
-    "province": "มหาสารคาม"
-  },
-  {
-    "studentId": "STD-024",
-    "name": "ด.ญสาวินี บุญเรืองขาว",
-    "email": "sawinibuyreuxngkhaw705@gmail.com",
-    "gender": "หญิง",
-    "age": "15",
-    "gradeClass": "ม.3",
-    "school": "โรงเรียนเมืองกระบี่",
-    "province": "กระบี่"
-  },
-  {
-    "studentId": "STD-025",
-    "name": "นางสาวอริสสรา อินทรสุวรรณ",
-    "email": "ab0930724152@gmail.com",
-    "gender": "หญิง",
-    "age": "15",
-    "gradeClass": "ม.3",
-    "school": "โรงเรียนสตรีทุ่งสง",
-    "province": "นครศรีธรรมราช"
-  },
-  {
-    "studentId": "STD-026",
-    "name": "กัลยกร วัยวัฒน์",
-    "email": "p0951090517@gmail.com",
-    "gender": "หญิง",
-    "age": "15",
-    "gradeClass": "ม.3",
-    "school": "โรงเรียนสตรีทุ่งสง",
-    "province": "นครศรีธรรมราช"
-  },
-  {
-    "studentId": "STD-027",
-    "name": "Chuthamat Phankaeo",
-    "email": "chuthamatphankaeo@gmail.com",
-    "gender": "หญิง",
-    "age": "15",
-    "gradeClass": "ม.3",
-    "school": "สตรีทุ่งสง",
-    "province": "นครศรีธรรมราช"
-  },
-  {
-    "studentId": "STD-028",
-    "name": "จุฑามาศ พันธ์แก้ว",
-    "email": "chuthamatphankaeo@gmail.com",
-    "gender": "หญิง",
-    "age": "15",
-    "gradeClass": "ม.3",
-    "school": "สตรีทุ่งสง",
-    "province": "นครศรีธรรมราช"
-  },
-  {
-    "studentId": "STD-029",
-    "name": "ด.ญ.พิมพ์ศญา สามเกษร",
-    "email": "tbs41951@tbs.ac.th",
-    "gender": "หญิง",
-    "age": "14",
-    "gradeClass": "ม.3",
-    "school": "ธัญบุรี",
-    "province": "ปทุมธานี"
-  },
-  {
-    "studentId": "STD-030",
-    "name": "Chayanin Patchaphan",
-    "email": "yaya.chayanin0109@gmail.com",
-    "gender": "หญิง",
-    "age": "15",
-    "gradeClass": "ม.3",
-    "school": "โรงเรียนดีบุกพังงาวิทยายน",
-    "province": "พังงา"
-  },
-  {
-    "studentId": "STD-031",
-    "name": "น.ส.ปัณฑิตา สิงห์อุไร",
-    "email": "pantitasingurai@gmail.com",
-    "gender": "หญิง",
-    "age": "15",
-    "gradeClass": "ม.4",
-    "school": "นวมินทราชินูทิศสตรีวิทยา2",
-    "province": "กรุงเทพมหานคร"
-  },
-  {
-    "studentId": "STD-032",
-    "name": "นางสาวบุญชญา ไชยแก่น",
-    "email": "chiykaenbuychya@gmail.com",
-    "gender": "หญิง",
-    "age": "15",
-    "gradeClass": "ม.4",
-    "school": "โรงเรียนเชียงใหม่คริสเตียน",
-    "province": "เชียงใหม่"
-  },
-  {
-    "studentId": "STD-033",
-    "name": "นายดนุสรณ์ เจ็กมะดัน",
-    "email": "earthbaby5454@gmail.com",
-    "gender": "ชาย",
-    "age": "15",
-    "gradeClass": "ม.4",
-    "school": "โรงเรียนเสิงสาง",
-    "province": "นครราชสีมา"
-  },
-  {
-    "studentId": "STD-034",
-    "name": "Natakon Phanchanghan",
-    "email": "nattakorn.pk393@gmail.com",
-    "gender": "หญิง",
-    "age": "15",
-    "gradeClass": "ม.4",
-    "school": "โรงเรียนสตรีทุ่งสง",
-    "province": "นครศรีธรรมราช"
-  },
-  {
-    "studentId": "STD-035",
-    "name": "นางสาววราภรณ์ ธิโกศรี",
-    "email": "tbs41338@tbs.ac.th",
-    "gender": "หญิง",
-    "age": "16",
-    "gradeClass": "ม.4",
-    "school": "โรงเรียนธัญบุรี",
-    "province": "ปทุมธานี"
-  },
-  {
-    "studentId": "STD-036",
-    "name": "สุกฤตา เลิกสันเทียะ",
-    "email": "tbs41299@tbs.ac.th",
-    "gender": "หญิง",
-    "age": "16",
-    "gradeClass": "ม.4",
-    "school": "โรงเรียนธัญบุรี",
-    "province": "ปทุมธานี"
-  },
-  {
-    "studentId": "STD-037",
-    "name": "ศศิธร",
-    "email": "tbs43594@tbs.ac.th",
-    "gender": "หญิง",
-    "age": "15",
-    "gradeClass": "ม.4",
-    "school": "ธัญบุรี",
-    "province": "ปทุมธานี"
-  },
-  {
-    "studentId": "STD-038",
-    "name": "กัญญ์ณัชชา แซ่ชิ้น",
-    "email": "arisasarar@gmail.com",
-    "gender": "หญิง",
-    "age": "16",
-    "gradeClass": "ม.4",
-    "school": "โรงเรียนธัญบุรี",
-    "province": "ปทุมธานี"
-  },
-  {
-    "studentId": "STD-039",
-    "name": "นลพรรณ์ แสงพงษ์พิทยา",
-    "email": "baifernsaeng@gmail.com",
-    "gender": "หญิง",
-    "age": "16",
-    "gradeClass": "ม.5",
-    "school": "บดินทรเดชา (สิงห์ สิงหเสนี) 2",
-    "province": "กรุงเทพมหานคร"
-  },
-  {
-    "studentId": "STD-040",
-    "name": "นลพรรณ์ แสงพงษ์พิทยา",
-    "email": "baifernsaeng2@gmail.com",
-    "gender": "หญิง",
-    "age": "16",
-    "gradeClass": "ม.5",
-    "school": "บดินทรเดชา 2",
-    "province": "กรุงเทพมหานคร"
-  },
-  {
-    "studentId": "STD-041",
-    "name": "ธีรภัทร เจริญผิว",
-    "email": "xxphoom98xx@gmail.com",
-    "gender": "ชาย",
-    "age": "16",
-    "gradeClass": "ม.5",
-    "school": "โรงเรียนราชสีมาวิทยาลัย",
-    "province": "นครราชสีมา"
-  },
-  {
-    "studentId": "STD-042",
-    "name": "นางสาวณิชากรกร่างสวัสดิ์",
-    "email": "ksw.mild@gmail.com",
-    "gender": "หญิง",
-    "age": "16",
-    "gradeClass": "ม.5",
-    "school": "โรงเรียนบุญเหลือวิทยานุสรณ์",
-    "province": "นครราชสีมา"
-  },
-  {
-    "studentId": "STD-043",
-    "name": "กัลยาณี สุวรรณทา",
-    "email": "Kanlayaneesuwantha7@gmail.com",
-    "gender": "หญิง",
-    "age": "17",
-    "gradeClass": "ม.5",
-    "school": "บุญเหลือวิทยานุสรณ์",
-    "province": "นครราชสีมา"
-  },
-  {
-    "studentId": "STD-044",
-    "name": "นายจักรพล หุนติราช",
-    "email": "Cxllmetulip93@gmail.com",
-    "gender": "ชาย",
-    "age": "16",
-    "gradeClass": "ม.5",
-    "school": "โรงเรียนเทศบาล๑(บูรพาวิทยากร)",
-    "province": "นครราชสีมา"
-  },
-  {
-    "studentId": "STD-045",
-    "name": "นภัทร ครุณรัมย์",
-    "email": "napat210649@gmail.com",
-    "gender": "หญิง",
-    "age": "20",
-    "gradeClass": "ม.5",
-    "school": "หนองกี่พิทยาคม",
-    "province": "บุรีรัมย์"
-  },
-  {
-    "studentId": "STD-046",
-    "name": "ไอดาภา ยุปานันท์",
-    "email": "yupananidapha@gmail.com",
-    "gender": "หญิง",
-    "age": "16",
-    "gradeClass": "ม.5",
-    "school": "โรงเรียนธัญบุรี",
-    "province": "ปทุมธานี"
-  },
-  {
-    "studentId": "STD-047",
-    "name": "น.ส.ชัญญาพัชญ์ โยธา",
-    "email": "ryw41668@rayongwit.ac.th",
-    "gender": "หญิง",
-    "age": "16",
-    "gradeClass": "ม.5",
-    "school": "ระยองวิทยาคม",
-    "province": "ระยอง"
-  },
-  {
-    "studentId": "STD-048",
-    "name": "นฤมล สอนสเกตุ",
-    "email": "airf5548@gmail.com",
-    "gender": "หญิง",
-    "age": "17",
-    "gradeClass": "ม.5",
-    "school": "โรงเรียนราชประชาสมาสัยฝ่ายมัธยม รัชดาภิเษก ในพระบรมราชูปถัมภ์",
-    "province": "สมุทรปราการ"
-  },
-  {
-    "studentId": "STD-049",
-    "name": "พัชรินทร์ เรียบร้อย",
-    "email": "Patchxiirin36@gmail.com",
-    "gender": "หญิง",
-    "age": "17",
-    "gradeClass": "ม.5",
-    "school": "วีรวัฒน์โยธิน",
-    "province": "สุรินทร์"
-  },
-  {
-    "studentId": "STD-050",
-    "name": "Miss Waratchaya Sopha",
-    "email": "varthyasopha@gmail.com",
-    "gender": "หญิง",
-    "age": "16",
-    "gradeClass": "ม.5",
-    "school": "โรงเรียนวีรวัฒน์โยธิน",
-    "province": "สุรินทร์"
-  },
-  {
-    "studentId": "STD-051",
-    "name": "เนตรชนกกระแสงสิงห์",
-    "email": "jommotomato@gmail.com",
-    "gender": "หญิง",
-    "age": "17",
-    "gradeClass": "ม.6",
-    "school": "นวมินทราชูทิศ กรุงเทพ",
-    "province": "กรุงเทพมหานคร"
-  },
-  {
-    "studentId": "STD-052",
-    "name": "สุพัตรา บุญรวม",
-    "email": "supattrabnk@gmail.com",
-    "gender": "หญิง",
-    "age": "อื่นๆ",
-    "gradeClass": "ม.6",
-    "school": "ทวพ (สุพัตรา ทดสอบ)",
-    "province": "กาญจนบุรี"
-  },
-  {
-    "studentId": "STD-053",
-    "name": "นางสาวฐิดารัตน์ บุญราศรี",
-    "email": "thidaratbunrasri@gmail.com",
-    "gender": "หญิง",
-    "age": "18",
-    "gradeClass": "ม.6",
-    "school": "โยธินบำรุง",
-    "province": "นครศรีธรรมราช"
-  }
-];
-
-
-    const UNITS_DATA = {
-      unit5: {
-        id: "unit5",
-        name: "Unit 5: Technology & Gadgets",
-        thaiName: "บทที่ 5: เทคโนโลยีและสิ่งประดิษฐ์",
-        sections: [
-          {
-            title: "Part 1: Vocabulary - Smartphone Gadget Crafts (คำศัพท์อุปกรณ์สิ่งประดิษฐ์)",
-            description: "A. Direction: Match the English vocabulary with the correct Thai meaning.",
-            type: "matching",
-            options: [
-              { code: "a", label: "กรรไกร" },
-              { code: "b", label: "ลำโพง" },
-              { code: "c", label: "เครื่องฉายภาพ / โปรเจกเตอร์" },
-              { code: "d", label: "อุปกรณ์เสริม / สิ่งประดิษฐ์เทคโนโลยี" },
-              { code: "e", label: "แว่นขยาย" },
-              { code: "f", label: "คลิปหนีบกระดาษ" }
-            ],
-            questions: [
-              { id: "u5_p1a_1", term: "1. Gadget", answer: "d", explanation: "Gadget = อุปกรณ์เสริม / สิ่งประดิษฐ์เทคโนโลยี" },
-              { id: "u5_p1a_2", term: "2. Speaker", answer: "b", explanation: "Speaker = ลำโพง" },
-              { id: "u5_p1a_3", term: "3. Projector", answer: "c", explanation: "Projector = เครื่องฉายภาพ / โปรเจกเตอร์" },
-              { id: "u5_p1a_4", term: "4. Magnifying glass", answer: "e", explanation: "Magnifying glass = แว่นขยาย" },
-              { id: "u5_p1a_5", term: "5. Paper clip", answer: "f", explanation: "Paper clip = คลิปหนีบกระดาษ" },
-              { id: "u5_p1a_6", term: "6. Scissors", answer: "a", explanation: "Scissors = กรรไกร" }
-            ]
-          },
-          {
-            title: "Part 1: Vocabulary (B. DIY Gadget Materials)",
-            description: "Direction: Fill in the blanks with the correct materials. (Word Bank: paper cups / shoe box / tape / scissors / magnifying glass / paper clip)",
-            type: "fill_select",
-            wordBank: ["paper cups", "shoe box", "tape", "scissors", "magnifying glass", "paper clip"],
-            questions: [
-              {
-                id: "u5_p1b_1",
-                text: "1. To make a Smartphone Speaker: You need a pen, a pair of [___], 1 big box, and 12 [___].",
-                blanks: [
-                  { id: "u5_p1b_1_a", answer: "scissors", label: "Speaker - ช่องว่างที่ 1" },
-                  { id: "u5_p1b_1_b", answer: "paper cups", label: "Speaker - ช่องว่างที่ 2" }
-                ],
-                explanation: "ในการทำลำโพงสมาร์ทโฟน ต้องใช้กรรไกร (scissors) ตัดแก้วกระดาษ (paper cups) 12 ใบใส่ลงในกล่อง"
-              },
-              {
-                id: "u5_p1b_2",
-                text: "2. To make a Smartphone Projector: You need 1 [___], a pencil, a [___], a [___], tape, and scissors.",
-                blanks: [
-                  { id: "u5_p1b_2_a", answer: "shoe box", label: "Projector - ช่องว่างที่ 1" },
-                  { id: "u5_p1b_2_b", answer: "magnifying glass", label: "Projector - ช่องว่างที่ 2" },
-                  { id: "u5_p1b_2_c", answer: "paper clip", label: "Projector - ช่องว่างที่ 3" }
-                ],
-                explanation: "โปรเจกเตอร์ฉายภาพใช้กล่องรองเท้า (shoe box), แว่นขยาย (magnifying glass) และคลิปหนีบกระดาษ (paper clip) (ลำดับสิ่งของในช่องว่างสลับกันได้)"
-              }
-            ]
-          },
-          {
-            title: "Part 2: Real World Speaking & Imperatives (ขั้นตอนการใช้งานและประโยคคำสั่ง)",
-            description: "A. Direction: Order the steps for using a 3D Printer (1–4) using sequencing words. (เรียงลำดับขั้นตอน 1-4 ให้ถูกต้อง)",
-            type: "order_steps",
-            questions: [
-              { id: "u5_p2a_1", text: "Next: Open the file on your computer and select the printer.", answer: "2", explanation: "ขั้นตอนที่ 2 (Next): เปิดไฟล์ในคอมพิวเตอร์และเลือกเครื่องพิมพ์" },
-              { id: "u5_p2a_2", text: "First: Go to a website and choose a 3D model. Click on 'save'.", answer: "1", explanation: "ขั้นตอนที่ 1 (First): ไปที่เว็บไซต์ เลือกโมเดล 3D และกดบันทึก" },
-              { id: "u5_p2a_3", text: "Finally: Click print!", answer: "4", explanation: "ขั้นตอนที่ 4 (Finally): กดพิมพ์ (Click print!)" },
-              { id: "u5_p2a_4", text: "Then / After that: Send the instructions to the printer.", answer: "3", explanation: "ขั้นตอนที่ 3 (Then / After that): ส่งคำสั่งการพิมพ์ไปยังเครื่องพิมพ์" }
-            ]
-          },
-          {
-            title: "Part 2: Grammar Focus - Imperatives (เลือกคำกริยาประโยคคำสั่งให้ถูกต้อง)",
-            description: "B. Direction: Choose the correct imperative verb forms.",
-            type: "multiple_choice",
-            questions: [
-              {
-                id: "u5_p2b_1",
-                prompt: "1. [Positive Command] ______ the bottom of the paper cups.",
-                choices: ["Cut", "Cutting"],
-                answer: "Cut",
-                explanation: "ประโยคคำสั่ง (Imperative) ต้องขึ้นต้นด้วยคำกริยาช่อง 1 รูปเดิม (Base Verb): Cut"
-              },
-              {
-                id: "u5_p2b_2",
-                prompt: "2. [Positive Command] ______ the file on your computer.",
-                choices: ["Open", "Opening"],
-                answer: "Open",
-                explanation: "เป็นประโยคบอกขั้นตอน/คำสั่ง จึงใช้ V.1 ขึ้นต้น: Open"
-              },
-              {
-                id: "u5_p2b_3",
-                prompt: "3. [Negative Command] ______ in your text books!",
-                choices: ["Don't write", "Not write"],
-                answer: "Don't write",
-                explanation: "ประโยคสั่งห้าม (Negative Imperative) ใช้โครงสร้าง Don't + V.1"
-              },
-              {
-                id: "u5_p2b_4",
-                prompt: "4. [Asking for Help] How ______ I print this 3D model?",
-                choices: ["do", "does"],
-                answer: "do",
-                explanation: "ประโยคคำถามที่ประธานเป็น I ใช้กริยาช่วย do (How do I...?)"
-              }
-            ]
-          },
-          {
-            title: "Part 3: Project - Robot Solution 'Long Arm Luke' (การใช้ Can / Can't & Has got)",
-            description: "Direction: Choose the correct word based on the story of Long Arm Luke.",
-            type: "multiple_choice",
-            questions: [
-              {
-                id: "u5_p3_1",
-                prompt: "1. Elena is short, so she ______ get things from high places in the kitchen.",
-                choices: ["can", "can't"],
-                answer: "can't",
-                explanation: "Elena ตัวไม่สูง จึงไม่สามารถ (can't) เอื้อมหยิบของจากตู้สูงได้"
-              },
-              {
-                id: "u5_p3_2",
-                prompt: "2. The robot 'Long Arm Luke' ______ extend his arm up to 2 metres.",
-                choices: ["can", "can't"],
-                answer: "can",
-                explanation: "หุ่นยนต์ Long Arm Luke สามารถ (can) ยืดแขนได้ยาวถึง 2 เมตร"
-              },
-              {
-                id: "u5_p3_3",
-                prompt: "3. Long Arm Luke ______ a light plastic body and wheels.",
-                choices: ["has got", "hasn't got"],
-                answer: "has got",
-                explanation: "หุ่นยนต์มี (has got) ตัวเครื่องทำจากพลาสติกน้ำหนักเบาและมีล้อ"
-              },
-              {
-                id: "u5_p3_4",
-                prompt: "4. The robot's hand ______ open and close to hold objects safely.",
-                choices: ["can", "can't"],
-                answer: "can",
-                explanation: "มือของหุ่นยนต์สามารถ (can) เปิดและปิดเพื่อจับสิ่งของได้อย่างมั่นคง"
-              }
-            ]
-          }
-        ]
-      },
-
-      unit6: {
-        id: "unit6",
-        name: "Unit 6: Houses, Places & Art",
-        thaiName: "บทที่ 6: บ้าน สถานที่ และศิลปะ",
-        sections: [
-          {
-            title: "Part 1: Vocabulary - Fairy Tale House & Rooms (คำศัพท์เกี่ยวกับบ้านและห้อง)",
-            description: "A. Direction: Match the vocabulary words with their correct Thai translations.",
-            type: "matching",
-            options: [
-              { code: "a", label: "โซฟา (ภาษาอังกฤษแบบอเมริกัน Couch / อังกฤษ Sofa)" },
-              { code: "b", label: "ห้องนอน (Bedroom)" },
-              { code: "c", label: "ห้องครัว (Kitchen)" },
-              { code: "d", label: "ห้องน้ำ (Bathroom)" },
-              { code: "e", label: "สวน / สนามหน้าบ้าน (Garden / Yard)" },
-              { code: "f", label: "อ่างล้างจาน (Sink)" },
-              { code: "g", label: "ชั้นวางของ (Shelves)" }
-            ],
-            questions: [
-              { id: "u6_p1a_1", term: "1. Kitchen", answer: "c", explanation: "Kitchen = ห้องครัว" },
-              { id: "u6_p1a_2", term: "2. Bathroom", answer: "d", explanation: "Bathroom = ห้องน้ำ" },
-              { id: "u6_p1a_3", term: "3. Bedroom", answer: "b", explanation: "Bedroom = ห้องนอน" },
-              { id: "u6_p1a_4", term: "4. Garden / Yard", answer: "e", explanation: "Garden / Yard = สวน / สนามหน้าบ้าน (Garden เป็น British, Yard เป็น American)" },
-              { id: "u6_p1a_5", term: "5. Sofa / Couch", answer: "a", explanation: "Sofa / Couch = โซฟา" },
-              { id: "u6_p1a_6", term: "6. Shelves", answer: "g", explanation: "Shelves = ชั้นวางของ (พหูพจน์ของ shelf)" },
-              { id: "u6_p1a_7", term: "7. Sink", answer: "f", explanation: "Sink = อ่างล้างจาน / อ่างล้างหน้า" }
-            ]
-          },
-          {
-            title: "Part 1: Vocabulary (B. Fill in the Blanks)",
-            description: "Direction: Fill in the blanks using words from the Word Bank. (Word Bank: kitchen / garden / bedroom / sofa / shelves)",
-            type: "fill_select",
-            wordBank: ["kitchen", "garden", "bedroom", "sofa", "shelves"],
-            questions: [
-              {
-                id: "u6_p1b_1",
-                text: "1. There is a small [___] on the right for preparing and cooking food.",
-                blanks: [{ id: "u6_p1b_1_a", answer: "kitchen", label: "ห้องสำหรับทำอาหาร" }],
-                explanation: "ห้องสำหรับทำอาหาร คือ kitchen"
-              },
-              {
-                id: "u6_p1b_2",
-                text: "2. There are loads of [___] on the wall for food and kitchen stuff.",
-                blanks: [{ id: "u6_p1b_2_a", answer: "shelves", label: "ชั้นวางของบนผนัง" }],
-                explanation: "บนผนังมีชั้นวางของ shelves จำนวนมาก"
-              },
-              {
-                id: "u6_p1b_3",
-                text: "3. Opposite the kitchen, there is a massive [___] to relax on.",
-                blanks: [{ id: "u6_p1b_3_a", answer: "sofa", label: "โซฟาตัวใหญ่" }],
-                explanation: "โซฟาขนาดใหญ่ (sofa) สำหรับนั่งพักผ่อน"
-              },
-              {
-                id: "u6_p1b_4",
-                text: "4. Upstairs is the [___]. It is very peaceful with a big window looking at the sea.",
-                blanks: [{ id: "u6_p1b_4_a", answer: "bedroom", label: "ห้องนอนชั้นบน" }],
-                explanation: "ห้องนอน (bedroom) อยู่ชั้นบน สงบและเห็นวิวทะเล"
-              },
-              {
-                id: "u6_p1b_5",
-                text: "5. Outside the house, the [___] has many plants, trees, and a view of the sea.",
-                blanks: [{ id: "u6_p1b_5_a", answer: "garden", label: "สวนภายนอกบ้าน" }],
-                explanation: "สวน (garden) มีต้นไม้ ดอกไม้ และวิวทะเล"
-              }
-            ]
-          },
-          {
-            title: "Part 2: Real World Speaking - Asking for Information (Cartoon Museum)",
-            description: "Direction: Complete the dialogue with the correct questions from the box.",
-            type: "multiple_choice",
-            questions: [
-              {
-                id: "u6_p2_1",
-                prompt: "Tourist Officer: Good morning. (1) ______?\nLeo: Hi. I'd like some information about this exhibition.",
-                choices: ["Can I help you?", "Where's that?", "What time is it open?", "How much does it cost?"],
-                answer: "Can I help you?",
-                explanation: "เจ้าหน้าที่ทักทายมาตรฐานเพื่อเสนอความช่วยเหลือ: 'Can I help you?'"
-              },
-              {
-                id: "u6_p2_2",
-                prompt: "Leo: (2) ______?\nTourist Officer: In Wells Street, near Oxford Circus station.",
-                choices: ["Where's that?", "What time is it open?", "How much does it cost?", "Can I help you?"],
-                answer: "Where's that?",
-                explanation: "คำตอบระบุสถานที่และถนน จึงต้องถามตำแหน่งสถานที่: 'Where's that?'"
-              },
-              {
-                id: "u6_p2_3",
-                prompt: "Leo: OK, great! And (3) ______?\nTourist Officer: It's open today from 10:30 am to 8:00 pm.",
-                choices: ["What time is it open?", "How much does it cost?", "Where's that?", "Can I help you?"],
-                answer: "What time is it open?",
-                explanation: "คำตอบระบุเวลาเปิด-ปิดบริการ จึงต้องถาม: 'What time is it open?'"
-              },
-              {
-                id: "u6_p2_4",
-                prompt: "Leo: (4) ______?\nTourist Officer: It's free if you're under 18!\nLeo: Oh, great! Thank you.",
-                choices: ["How much does it cost?", "What time is it open?", "Where's that?", "Can I help you?"],
-                answer: "How much does it cost?",
-                explanation: "คำตอบระบุราคา (เข้าชมฟรี) จึงต้องถามราคาค่าเข้าชม: 'How much does it cost?'"
-              }
-            ]
-          },
-          {
-            title: "Part 3: Project & Grammar - Describing Photos (Prepositions & Present Continuous)",
-            description: "Direction: Choose the correct preposition or grammar structure for each sentence.",
-            type: "multiple_choice",
-            questions: [
-              {
-                id: "u6_p3_1",
-                prompt: "1. The young people are standing ______ a red wall.",
-                choices: ["in front of", "under"],
-                answer: "in front of",
-                explanation: "กลุ่มวัยรุ่นยืนอยู่ข้างหน้ากำแพงสีแดง (in front of)"
-              },
-              {
-                id: "u6_p3_2",
-                prompt: "2. There is a red bin ______ them.",
-                choices: ["next to", "inside"],
-                answer: "next to",
-                explanation: "ถังขยะสีแดงตั้งอยู่ข้างๆ กลุ่มวัยรุ่น (next to)"
-              },
-              {
-                id: "u6_p3_3",
-                prompt: "3. Some people are standing, and some people ______ .",
-                choices: ["are sitting", "is sitting"],
-                answer: "are sitting",
-                explanation: "ประธาน 'some people' เป็นพหูพจน์ โครงสร้าง Present Continuous ต้องใช้ are + V.-ing (are sitting)"
-              },
-              {
-                id: "u6_p3_4",
-                prompt: "4. Three people in the photo are standing ______ .",
-                choices: ["upside down", "on top"],
-                answer: "upside down",
-                explanation: "สำนวน 'upside down' แปลว่า ยืนกลับหัว/เอาหัวลงพื้น"
-              },
-              {
-                id: "u6_p3_5",
-                prompt: "5. They ______ similar clothes like jackets and trainers.",
-                choices: ["are wearing", "wearing"],
-                answer: "are wearing",
-                explanation: "ประธาน 'They' เป็นพหูพจน์ ต้องมีกริยาช่วย are ร่วมกับกริยาเติม -ing (are wearing)"
-              }
-            ]
-          }
-        ]
-      },
-
-      unit7: {
-        id: "unit7",
-        name: "Unit 7: Past Events, History & Heroes",
-        thaiName: "บทที่ 7: เหตุการณ์ในอดีต ประวัติศาสตร์ และฮีโร่",
-        sections: [
-          {
-            title: "Part 1: Vocabulary - This Day in History (20th July)",
-            description: "A. Direction: Match the English vocabulary words with their correct Thai translations.",
-            type: "matching",
-            options: [
-              { code: "a", label: "ประธานาธิบดี (President)" },
-              { code: "b", label: "สถานีรถไฟ (Train station)" },
-              { code: "c", label: "มนุษย์อวกาศ (Astronaut)" },
-              { code: "d", label: "โรงพยาบาล (Hospital)" },
-              { code: "e", label: "โทรศัพท์ (Telephone)" },
-              { code: "f", label: "เฉลิมฉลอง (Celebrate)" },
-              { code: "g", label: "ก้อนชีสยักษ์ (Cheese ball)" }
-            ],
-            questions: [
-              { id: "u7_p1a_1", term: "1. Astronaut", answer: "c", explanation: "Astronaut = มนุษย์อวกาศ" },
-              { id: "u7_p1a_2", term: "2. President", answer: "a", explanation: "President = ประธานาธิบดี" },
-              { id: "u7_p1a_3", term: "3. Train station", answer: "b", explanation: "Train station = สถานีรถไฟ" },
-              { id: "u7_p1a_4", term: "4. Telephone", answer: "e", explanation: "Telephone = โทรศัพท์" },
-              { id: "u7_p1a_5", term: "5. Cheese ball", answer: "g", explanation: "Cheese ball = ก้อนชีสยักษ์" },
-              { id: "u7_p1a_6", term: "6. Hospital", answer: "d", explanation: "Hospital = โรงพยาบาล" },
-              { id: "u7_p1a_7", term: "7. Celebrate", answer: "f", explanation: "Celebrate = เฉลิมฉลอง" }
-            ]
-          },
-          {
-            title: "Part 1: Vocabulary (B. Fill in the Blanks)",
-            description: "Direction: Fill in the blanks with words from Word Bank. (Word Bank: astronaut / President / train station / telephone / hospital / cheese ball)",
-            type: "fill_select",
-            wordBank: ["astronaut", "President", "train station", "telephone", "hospital", "cheese ball"],
-            questions: [
-              {
-                id: "u7_p1b_1",
-                text: "1. Neil Armstrong was a famous [___] who walked on the Moon on 20th July 1969.",
-                blanks: [{ id: "u7_p1b_1_a", answer: "astronaut", label: "มนุษย์อวกาศชื่อดัง" }],
-                explanation: "Neil Armstrong คือ มนุษย์อวกาศ (astronaut) คนแรกที่เดินบนดวงจันทร์"
-              },
-              {
-                id: "u7_p1b_2",
-                text: "2. In 1801, Elisha Brown made a huge 560 kg [___] as a gift for Thomas Jefferson.",
-                blanks: [{ id: "u7_p1b_2_a", answer: "cheese ball", label: "ก้อนชีสหนัก 560 กก." }],
-                explanation: "ประดิษฐ์ก้อนชีสยักษ์ (cheese ball) หนัก 560 กิโลกรัม"
-              },
-              {
-                id: "u7_p1b_3",
-                text: "3. Thomas Jefferson was the [___] of the United States.",
-                blanks: [{ id: "u7_p1b_3_a", answer: "President", label: "ประธานาธิบดีสหรัฐฯ" }],
-                explanation: "Thomas Jefferson ดำรงตำแหน่งประธานาธิบดี (President)"
-              },
-              {
-                id: "u7_p1b_4",
-                text: "4. In 1837, London's first main [___] opened for railway travel.",
-                blanks: [{ id: "u7_p1b_4_a", answer: "train station", label: "สถานีรถไฟแห่งแรก" }],
-                explanation: "สถานีรถไฟหลักแห่งแรกของลอนดอน (train station) เปิดให้บริการในปี 1837"
-              },
-              {
-                id: "u7_p1b_5",
-                text: "5. In 1878, the very first [___] arrived in Hawaii.",
-                blanks: [{ id: "u7_p1b_5_a", answer: "telephone", label: "โทรศัพท์เครื่องแรก" }],
-                explanation: "โทรศัพท์ (telephone) เครื่องแรกส่งมาถึงฮาวายในปี 1878"
-              },
-              {
-                id: "u7_p1b_6",
-                text: "6. Harrison was born on 20th July 2008 with the doctors at the [___].",
-                blanks: [{ id: "u7_p1b_6_a", answer: "hospital", label: "โรงพยาบาลที่เกิด" }],
-                explanation: "Harrison เกิดที่โรงพยาบาล (hospital) เมื่อวันที่ 20 กรกฎาคม 2008"
-              }
-            ]
-          },
-          {
-            title: "Part 2: Real World Speaking - Talking About Last Weekend",
-            description: "Direction: Complete the dialogue between Eddie and Kelly using the phrases from the box.",
-            type: "multiple_choice",
-            questions: [
-              {
-                id: "u7_p2_1",
-                prompt: "Eddie: Hi! (1) ______?\nKelly: It was awesome, thanks. Saturday, I went shopping with Taylor Swift.",
-                choices: ["How was your weekend?", "Was it fun?", "What about Sunday?", "Really?", "Back to reality!"],
-                answer: "How was your weekend?",
-                explanation: "สำนวนถามว่า 'สุดสัปดาห์ที่ผ่านมาเป็นอย่างไรบ้าง?': 'How was your weekend?'"
-              },
-              {
-                id: "u7_p2_2",
-                prompt: "Eddie: (2) ______?\nKelly: Yes, and that night, we went to a party.",
-                choices: ["Really?", "How was your weekend?", "Was it fun?", "What about Sunday?", "Back to reality!"],
-                answer: "Really?",
-                explanation: "คำถามแสดงความประหลาดใจ/ไม่น่าเชื่อ เมื่อ Kelly บอกว่าไปช้อปปิ้งกับ Taylor Swift: 'Really?'"
-              },
-              {
-                id: "u7_p2_3",
-                prompt: "Eddie: (3) ______?\nKelly: Yes, it was. I had a great time! Lots of famous people were there.",
-                choices: ["Was it fun?", "Really?", "How was your weekend?", "What about Sunday?", "Back to reality!"],
-                answer: "Was it fun?",
-                explanation: "คำตอบคือ 'Yes, it was.' จึงต้องถามว่างานปาร์ตี้สนุกไหม: 'Was it fun?'"
-              },
-              {
-                id: "u7_p2_4",
-                prompt: "Eddie: (4) ______?\nKelly: Sunday, I went to the movies with Finn Wolfhard. What about you?",
-                choices: ["What about Sunday?", "Was it fun?", "Really?", "How was your weekend?", "Back to reality!"],
-                answer: "What about Sunday?",
-                explanation: "คำตอบกล่าวถึงวันอาทิตย์ จึงต้องถามต่อว่า: 'What about Sunday?'"
-              },
-              {
-                id: "u7_p2_5",
-                prompt: "Eddie: Well, Saturday I played basketball with LeBron James... Sunday with Zac Efron.\nKelly: Really?\nEddie: No, not really … (5) ______!",
-                choices: ["Back to reality!", "What about Sunday?", "Was it fun?", "Really?", "How was your weekend?"],
-                answer: "Back to reality!",
-                explanation: "สำนวนแปลว่า 'กลับสู่โลกความเป็นจริง!': 'Back to reality!' ยอมรับว่าเป็นเรื่องจินตนาการ"
-              }
-            ]
-          },
-          {
-            title: "Part 3: Project & Grammar - Unsung Hero Elizabeth Blackwell & Past Simple",
-            description: "A. Direction: Choose the correct Past Simple verb form.",
-            type: "multiple_choice",
-            questions: [
-              {
-                id: "u7_p3_1",
-                prompt: "1. Elizabeth Blackwell ______ the first woman to graduate from medical school in the USA.",
-                choices: ["was", "is"],
-                answer: "was",
-                explanation: "ใช้ Verb to be รูปอดีต (was) เพราะเป็นเหตุการณ์ประวัติศาสตร์ในอดีต"
-              },
-              {
-                id: "u7_p3_2",
-                prompt: "2. She ______ two hospitals with her sister.",
-                choices: ["started", "start"],
-                answer: "started",
-                explanation: "กริยาช่อง 2 รูป Regular Verb เติม -ed (started)"
-              },
-              {
-                id: "u7_p3_3",
-                prompt: "3. She ______ a new medical school for women.",
-                choices: ["opened", "open"],
-                answer: "opened",
-                explanation: "กริยาช่อง 2 เติม -ed (opened)"
-              },
-              {
-                id: "u7_p3_4",
-                prompt: "4. She ______ the world for a lot of women and helped many people.",
-                choices: ["changed", "change"],
-                answer: "changed",
-                explanation: "กริยาลงท้ายด้วย e เติม -d (changed)"
-              },
-              {
-                id: "u7_p3_5",
-                prompt: "5. When she was old, she ______ back to England.",
-                choices: ["moved", "move"],
-                answer: "moved",
-                explanation: "กริยาช่อง 2 เติม -d (moved)"
-              },
-              {
-                id: "u7_p3_6",
-                prompt: "6. Project Question: What is an 'unsung hero' (ฮีโร่ไร้นาม)?",
-                choices: [
-                  "บุคคลที่ทำความดี สร้างความเปลี่ยนแปลง ช่วยเหลือผู้คน แต่ไม่มีใครรู้จักชื่อ",
-                  "นักร้องที่มีชื่อเสียงโด่งดังไปทั่วโลก",
-                  "ฮีโร่ในภาพยนตร์ที่มีพลังวิเศษ"
-                ],
-                answer: "บุคคลที่ทำความดี สร้างความเปลี่ยนแปลง ช่วยเหลือผู้คน แต่ไม่มีใครรู้จักชื่อ",
-                explanation: "'Unsung hero' คือ บุคคลที่ทำความดีสร้างความเปลี่ยนแปลงหรือช่วยเหลือผู้คนมากมาย แต่ไม่ค่อยมีชื่อเสียงหรือไม่มีใครรู้จักชื่อ"
-              },
-              {
-                id: "u7_p3_7",
-                prompt: "7. Project Question: How did Leon and Eva present Elizabeth Blackwell's story?",
-                choices: ["A comic with 7 pictures", "A 3D model", "A video clip"],
-                answer: "A comic with 7 pictures",
-                explanation: "Leon และ Eva นำเสนอชีวประวัติผ่านหนังสือการ์ตูนสั้น 7 ช่อง (A comic with 7 pictures)"
-              }
-            ]
-          }
-        ]
-      },
-
-      unit8: {
-        id: "unit8",
-        name: "Unit 8: Transport & Journeys",
-        thaiName: "บทที่ 8: การเดินทางและยานพาหนะ",
-        sections: [
-          {
-            title: "Part 1: Vocabulary - Nadiya's Journey in Bangladesh",
-            description: "A. Direction: Match the English vocabulary words with their correct Thai translations.",
-            type: "matching",
-            options: [
-              { code: "a", label: "ตลาดอาหาร / ตลาดของสด (Food market)" },
-              { code: "b", label: "เครื่องเทศ เช่น ขมิ้น (Spices)" },
-              { code: "c", label: "เมืองหลวง (Capital city)" },
-              { code: "d", label: "เรือประมง (Fishing boat)" },
-              { code: "e", label: "นาก สัตว์ช่วยจับปลา (Otters)" },
-              { code: "f", label: "เรือเฟอร์รี่ / เรือข้ามฟาก (Ferry)" },
-              { code: "g", label: "เรือยนต์ / เรือติดเครื่องยนต์ (Motorboat)" }
-            ],
-            questions: [
-              { id: "u8_p1a_1", term: "1. Capital city", answer: "c", explanation: "Capital city = เมืองหลวง" },
-              { id: "u8_p1a_2", term: "2. Food market", answer: "a", explanation: "Food market = ตลาดอาหาร / ตลาดของสด" },
-              { id: "u8_p1a_3", term: "3. Spices", answer: "b", explanation: "Spices = เครื่องเทศ" },
-              { id: "u8_p1a_4", term: "4. Ferry", answer: "f", explanation: "Ferry = เรือเฟอร์รี่ / เรือข้ามฟาก" },
-              { id: "u8_p1a_5", term: "5. Motorboat", answer: "g", explanation: "Motorboat = เรือยนต์ / เรือติดเครื่องยนต์" },
-              { id: "u8_p1a_6", term: "6. Fishing boat", answer: "d", explanation: "Fishing boat = เรือประมง" },
-              { id: "u8_p1a_7", term: "7. Otters", answer: "e", explanation: "Otters = นาก (สัตว์ช่วยต้อนปลาเข้าอวน)" }
-            ]
-          },
-          {
-            title: "Part 1: Vocabulary (B. Fill in the Blanks)",
-            description: "Direction: Fill in the blanks with the correct words from Word Bank. (Word Bank: capital city / market / spices / ferry / motorboat / otters)",
-            type: "fill_select",
-            wordBank: ["capital city", "market", "spices", "ferry", "motorboat", "otters"],
-            questions: [
-              {
-                id: "u8_p1b_1",
-                text: "1. Nadiya arrives in Dhaka, Bangladesh's [___].",
-                blanks: [{ id: "u8_p1b_1_a", answer: "capital city", label: "เมืองหลวงของบังกลาเทศ" }],
-                explanation: "กรุง Dhaka เป็นเมืองหลวง (capital city) ของบังกลาเทศ"
-              },
-              {
-                id: "u8_p1b_2",
-                text: "2. She visits the food [___] to buy 50 grams of turmeric [___].",
-                blanks: [
-                  { id: "u8_p1b_2_a", answer: "market", label: "ตลาดของสด" },
-                  { id: "u8_p1b_2_b", answer: "spices", label: "เครื่องเทศ (ขมิ้น)" }
-                ],
-                explanation: "Nadia ไปตลาด (market) เพื่อซื้อขมิ้นซึ่งเป็นเครื่องเทศ (spices)"
-              },
-              {
-                id: "u8_p1b_3",
-                text: "3. Instead of traveling by train, Nadiya takes a large boat called a [___].",
-                blanks: [{ id: "u8_p1b_3_a", answer: "ferry", label: "เรือข้ามฟากขนาดใหญ่" }],
-                explanation: "เรือเฟอร์รี่ (ferry) ขนาดใหญ่ที่มีห้องพัก"
-              },
-              {
-                id: "u8_p1b_4",
-                text: "4. She takes a [___], which is a small boat with an engine, to cross the river.",
-                blanks: [{ id: "u8_p1b_4_a", answer: "motorboat", label: "เรือยนต์ขนาดเล็ก" }],
-                explanation: "เรือยนต์ขนาดเล็กที่มีเครื่องยนต์ (motorboat) สำหรับข้ามแม่น้ำ"
-              },
-              {
-                id: "u8_p1b_5",
-                text: "5. On a fishing boat, her friend Robin uses trained [___] to help push fish into the net.",
-                blanks: [{ id: "u8_p1b_5_a", answer: "otters", label: "นากช่วยต้อนปลา" }],
-                explanation: "ใช้นาก (otters) ช่วยต้อนปลาเข้าอวน"
-              }
-            ]
-          },
-          {
-            title: "Part 2: Real World Speaking - Buying a Train Ticket",
-            description: "Direction: Complete the conversation at the train station using phrases from the box.",
-            type: "multiple_choice",
-            questions: [
-              {
-                id: "u8_p2_1",
-                prompt: "Nadia: Hello. Yes, I want to go to Liverpool, please. (1) ______?\nClerk: Take the 10:15 train to Birmingham and change trains there.",
-                choices: ["What's the fastest way?", "How much does it cost?", "Single or return?", "Platform 2"],
-                answer: "What's the fastest way?",
-                explanation: "Nadia ถามเส้นทางหรือวิธีเดินทางที่เร็วที่สุด: 'What's the fastest way?'"
-              },
-              {
-                id: "u8_p2_2",
-                prompt: "Nadia: OK, fine. (2) ______?\nClerk: Is that (3) ______?\nNadia: Return, please.\nClerk: That's £40, please.",
-                choices: ["How much does it cost?", "What's the fastest way?", "Platform 2", "Single or return?"],
-                answer: "How much does it cost?",
-                explanation: "ประโยคถามราคาตั๋วรถไฟ: 'How much does it cost?'"
-              },
-              {
-                id: "u8_p2_3",
-                prompt: "Clerk: Is that (3) ______?\nNadia: Return, please.",
-                choices: ["Single or return?", "What's the fastest way?", "How much does it cost?", "Platform 2"],
-                answer: "Single or return?",
-                explanation: "พนักงานสอบถามว่าต้องการตั๋วเที่ยวเดียว (Single) หรือตั๋วไป-กลับ (Return)"
-              },
-              {
-                id: "u8_p2_4",
-                prompt: "Nadia: Here you are. Where do I get the train?\nClerk: (4) ______.\nNadia: Thanks. Have a nice day!",
-                choices: ["Platform 2", "Single or return?", "What's the fastest way?", "How much does it cost?"],
-                answer: "Platform 2",
-                explanation: "พนักงานแจ้งหมายเลขชานชาลาสำหรับขึ้นรถไฟ: 'Platform 2'"
-              }
-            ]
-          },
-          {
-            title: "Part 3: Project & Grammar - Transport Survey & Prepositions",
-            description: "A. Direction: Fill in the correct Past Simple form of verbs / Choose preposition.",
-            type: "multiple_choice",
-            questions: [
-              {
-                id: "u8_p3_1",
-                prompt: "1. Six students ______ (travel) to school by bike.",
-                choices: ["traveled", "travels"],
-                answer: "traveled",
-                explanation: "กริยาปกติเติม -ed เล่าผลการสำรวจในอดีต (traveled หรือ travelled)"
-              },
-              {
-                id: "u8_p3_2",
-                prompt: "2. Two students ______ (walk) on foot to school.",
-                choices: ["walked", "walk"],
-                answer: "walked",
-                explanation: "กริยาปกติเติม -ed (walked)"
-              },
-              {
-                id: "u8_p3_3",
-                prompt: "3. Four students also ______ (use) the bus as extra transport.",
-                choices: ["used", "using"],
-                answer: "used",
-                explanation: "กริยาลงท้ายด้วย e เติม -d (used)"
-              },
-              {
-                id: "u8_p3_4",
-                prompt: "4. Last year on holiday, six people ______ (go) by car.",
-                choices: ["went", "goed"],
-                answer: "went",
-                explanation: "กริยาอปกติ Irregular verb เปลี่ยนรูปจาก go เป็น went"
-              },
-              {
-                id: "u8_p3_5",
-                prompt: "5. Three people ______ (fly) by plane for their holiday.",
-                choices: ["flew", "flyed"],
-                answer: "flew",
-                explanation: "กริยาอปกติ Irregular verb เปลี่ยนรูปจาก fly เป็น flew"
-              },
-              {
-                id: "u8_p3_6",
-                prompt: "6. Most students came to school ______ bike.",
-                choices: ["by", "on"],
-                answer: "by",
-                explanation: "ยานพาหนะใช้โครงสร้าง by + ยานพาหนะ เช่น by bike, by bus, by car"
-              },
-              {
-                id: "u8_p3_7",
-                prompt: "7. Two students preferred going to school ______ .",
-                choices: ["on foot", "by foot"],
-                answer: "on foot",
-                explanation: "สำนวนการเดินเท้าในภาษาอังกฤษ ใช้ 'on foot' เท่านั้น (ไม่ใช่ by foot)"
-              },
-              {
-                id: "u8_p3_8",
-                prompt: "8. For holidays, traveling ______ car was the most popular option.",
-                choices: ["by", "in"],
-                answer: "by",
-                explanation: "การเดินทางด้วยรถยนต์ใช้ by car"
-              }
-            ]
-          }
-        ]
-      }
-    };
-
-    /**
-     * Application State
-     */
     let currentView = 'landing'; // 'landing' | 'exercise'
     let currentUnitKey = 'unit5';
     let studentProfile = {
@@ -2774,8 +1656,7 @@
       isLoggedIn: false
     };
     let userAnswers = {}; // { [questionId]: answerValue }
-    let teacherPin = '1234';
-    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbyma9twsGEiCaBO2AhwGQ8uGPpXNTxba4O3ivKhKRJ67GNJReZyW9VYKrWaVVKA7io8EQ/exec';
+    const DEFAULT_GAS_URL = (window.TWP_APP_CONFIG && window.TWP_APP_CONFIG.DEFAULT_GAS_URL) || '';
     let googleAppsScriptUrl = DEFAULT_GAS_URL;
     let submissionsCache = [];
     let studentsDbCache = [];
@@ -2784,7 +1665,6 @@
 
     // Local Storage Keys
     const LS_STUDENT_PROFILE = 'twp_student_profile_v2';
-    const LS_TEACHER_PIN = 'twp_teacher_pin';
     const LS_GAS_URL = 'twp_gas_url';
     const LS_SUBMISSIONS = 'twp_submissions_v2';
     const LS_STUDENTS_DB = 'twp_students_db_v2';
@@ -2827,6 +1707,10 @@
       renderStudentProfile();
       checkAndUnlockCertificate();
       navigateTo('landing');
+      if (window.TWP_GAS) {
+        window.TWP_GAS.updateOfflineQueueBadge();
+        window.TWP_GAS.runStartupHealthCheck();
+      }
     });
 
     function loadStoredSettings() {
@@ -2843,14 +1727,14 @@
           }
         }
 
-        const storedPin = localStorage.getItem(LS_TEACHER_PIN);
-        if (storedPin) teacherPin = storedPin;
-
         const storedUrl = localStorage.getItem(LS_GAS_URL);
-        if (storedUrl && storedUrl.trim()) {
+        const legacyUrls = (window.TWP_APP_CONFIG && window.TWP_APP_CONFIG.LEGACY_GAS_URLS) || [];
+        const isLegacy = storedUrl && legacyUrls.some(u => storedUrl.includes(u));
+        if (storedUrl && storedUrl.trim() && !isLegacy) {
           googleAppsScriptUrl = storedUrl.trim();
         } else {
           googleAppsScriptUrl = DEFAULT_GAS_URL;
+          if (isLegacy) localStorage.removeItem(LS_GAS_URL);
         }
         const gasInput = document.getElementById('settingGasUrl');
         if (gasInput) gasInput.value = googleAppsScriptUrl;
@@ -2858,46 +1742,9 @@
 
         const storedSubs = localStorage.getItem(LS_SUBMISSIONS);
         if (storedSubs) {
-          submissionsCache = JSON.parse(storedSubs);
+          try { submissionsCache = JSON.parse(storedSubs) || []; } catch (e) { submissionsCache = []; }
         } else {
-          // Demo submissions
-          submissionsCache = [
-            {
-              timestamp: '2026-10-05 10:15:30',
-              submissionId: 'SUB-20261005-1015-4421',
-              studentId: 'STD-2601-101',
-              email: 'student@example.com',
-              studentName: 'ด.ช. ศักดิ์ดา มุ่งมั่น',
-              school: 'โรงเรียนสวนกุหลาบวิทยาลัย',
-              gradeClass: 'ม.1/1',
-              studentNo: '1',
-              unit: 'Unit 5: Technology & Gadgets',
-              score: 21,
-              totalScore: 23,
-              percentage: '91.3%',
-              studentNote: 'คุณครูครับ ตรงคำสั่ง Imperative สนุกมากครับ',
-              teacherFeedback: 'เก่งมากครับศักดิ์ดา! ทำคะแนนได้ดีเยี่ยมมาก ขอให้ตั้งใจฝึกฝนต่อไปนะครับ',
-              teacherFeedbackDate: '2026-10-05 11:00:12'
-            },
-            {
-              timestamp: '2026-10-05 11:20:10',
-              submissionId: 'SUB-20261005-1120-8842',
-              studentId: 'STD-2601-102',
-              email: 'chonthicha@school.ac.th',
-              studentName: 'ด.ญ. ชลธิชา วงศ์สวัสดิ์',
-              school: 'โรงเรียนสตรีวิทยา',
-              gradeClass: 'ม.1/1',
-              studentNo: '14',
-              unit: 'Unit 6: Houses, Places & Art',
-              score: 19,
-              totalScore: 21,
-              percentage: '90.5%',
-              studentNote: 'หนูยังสับสนคำว่า couch กับ sofa นิดหน่อยค่ะ',
-              teacherFeedback: 'โซฟา (Sofa) นิยมใช้ในอังกฤษ (British) ส่วน Couch นิยมใช้ในอเมริกา (American) จ้ะ ความหมายเหมือนกันนะ',
-              teacherFeedbackDate: '2026-10-05 11:45:00'
-            }
-          ];
-          localStorage.setItem(LS_SUBMISSIONS, JSON.stringify(submissionsCache));
+          submissionsCache = [];
         }
 
         const storedStudents = localStorage.getItem(LS_STUDENTS_DB);
@@ -2905,45 +1752,18 @@
           try {
             studentsDbCache = JSON.parse(storedStudents);
             if (!Array.isArray(studentsDbCache)) studentsDbCache = [];
-          } catch(e) {
+          } catch (e) {
             studentsDbCache = [];
           }
-          // Merge INITIAL_STUDENTS_LIST if missing
-          if (typeof INITIAL_STUDENTS_LIST !== 'undefined' && Array.isArray(INITIAL_STUDENTS_LIST)) {
-            INITIAL_STUDENTS_LIST.forEach(initS => {
-              if (!studentsDbCache.some(s => s.email && s.email.toLowerCase() === (initS.email || '').toLowerCase())) {
-                studentsDbCache.push(initS);
-              }
-            });
-            localStorage.setItem(LS_STUDENTS_DB, JSON.stringify(studentsDbCache));
-          }
         } else {
-          // Pre-populate with all 53 registered students from PDF roster
-          studentsDbCache = (typeof INITIAL_STUDENTS_LIST !== 'undefined' && Array.isArray(INITIAL_STUDENTS_LIST))
-            ? [...INITIAL_STUDENTS_LIST]
-            : [];
-          localStorage.setItem(LS_STUDENTS_DB, JSON.stringify(studentsDbCache));
+          studentsDbCache = [];
         }
 
         const storedCerts = localStorage.getItem(LS_CERTS);
         if (storedCerts) {
-          certificatesCache = JSON.parse(storedCerts);
+          try { certificatesCache = JSON.parse(storedCerts) || []; } catch (e) { certificatesCache = []; }
         } else {
-          certificatesCache = [
-            {
-              certId: 'CERT-TWP-2569-0001',
-              email: 'student@example.com',
-              studentName: 'ด.ช. ศักดิ์ดา มุ่งมั่น',
-              school: 'โรงเรียนสวนกุหลาบวิทยาลัย',
-              gradeClass: 'ม.1/1',
-              completedUnits: 'Units 5, 6, 7, 8',
-              averageScore: '92.4%',
-              issueDate: '2026-10-05',
-              emailStatus: 'Delivered',
-              certLink: ''
-            }
-          ];
-          localStorage.setItem(LS_CERTS, JSON.stringify(certificatesCache));
+          certificatesCache = [];
         }
 
         const savedAns = localStorage.getItem(LS_SAVED_ANSWERS);
@@ -3646,51 +2466,38 @@
       const syncBox = document.getElementById('resultSyncStatus');
 
       if (!googleAppsScriptUrl) {
-        syncBox.className = "p-3.5 bg-amber-50 border border-amber-200 text-amber-800 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-2 mb-5";
-        syncStatusText.innerHTML = `บันทึกคะแนนในเครื่องเรียบร้อยแล้ว (ยังไม่ได้ระบุ Google Apps Script URL ในระบบครู)`;
+        if (syncBox) syncBox.className = "p-3.5 bg-amber-50 border border-amber-200 text-amber-800 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-2 mb-5";
+        if (syncStatusText) syncStatusText.innerHTML = 'บันทึกคะแนนในเครื่องเรียบร้อยแล้ว (ยังไม่ได้ระบุ Google Apps Script URL ในระบบครู)';
         return;
       }
 
-      syncBox.className = "p-3.5 bg-blue-50 border border-blue-200 text-blue-800 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-2 mb-5";
-      syncStatusText.innerHTML = `กำลังเชื่อมต่อและบันทึกคะแนนลง Google Sheet...`;
+      if (syncBox) syncBox.className = "p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-2 mb-5";
+      if (syncStatusText) syncStatusText.innerHTML = 'กำลังเชื่อมต่อและบันทึกคะแนนลง Google Sheet...';
 
       try {
-        const payload = {
-          action: 'submitScore',
-          ...record
-        };
+        const reqId = window.TWP_GAS ? window.TWP_GAS.generateRequestId('SCORE') : ('SCORE-' + Date.now());
+        const data = await window.TWP_GAS.post('submitScore', Object.assign({ requestId: reqId }, record), 30000);
+        if (data && (data.ok || data.status === 'success')) {
+          if (syncBox) syncBox.className = "p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-2 mb-5";
+          if (syncStatusText) syncStatusText.innerHTML = '✅ บันทึกคะแนนลง Google Sheet สำเร็จ (รหัส: ' + (data.submissionId || record.submissionId) + ')';
 
-        const res = await fetch(googleAppsScriptUrl, {
-          method: 'POST',
-          body: JSON.stringify(payload),
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' }
-        });
-
-        const data = await res.json();
-        if (data.status === 'success') {
-          syncBox.className = "p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-2 mb-5";
-          syncStatusText.innerHTML = `✅ บันทึกคะแนนลง Google Sheet สำเร็จ (รหัส: ${data.submissionId || record.submissionId})`;
-
-          // Check if Apps Script returned an issued E-Certificate
           if (data.certificate) {
             currentCertificate = data.certificate;
             const existingIdx = certificatesCache.findIndex(c => c.certId === data.certificate.certId);
-            if (existingIdx >= 0) {
-              certificatesCache[existingIdx] = data.certificate;
-            } else {
-              certificatesCache.unshift(data.certificate);
-            }
+            if (existingIdx >= 0) certificatesCache[existingIdx] = data.certificate;
+            else certificatesCache.unshift(data.certificate);
             localStorage.setItem(LS_CERTS, JSON.stringify(certificatesCache));
             checkAndUnlockCertificate();
-            showToast(`🏆 ยินดีด้วย! คุณได้รับเกียรติบัตรอิเล็กทรอนิกส์แล้ว (${data.certificate.certId})`, 'success');
+            showToast('🏆 ยินดีด้วย! คุณได้รับเกียรติบัตรอิเล็กทรอนิกส์แล้ว (' + data.certificate.certId + ')', 'success');
           }
         } else {
-          throw new Error(data.message || 'Error occurred in Apps Script');
+          throw new Error((data && data.message) || 'Error occurred in Apps Script');
         }
       } catch (err) {
-        console.warn("Google Sheet sync notice:", err);
-        syncBox.className = "p-3.5 bg-amber-50 border border-amber-200 text-amber-800 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-2 mb-5";
-        syncStatusText.innerHTML = `💾 บันทึกคะแนนในเครื่องแล้ว (การเชื่อมต่อ Sheet ล่าช้า ข้อมูลจะไม่สูญหาย)`;
+        console.warn("Google Sheet sync notice:", err && err.message);
+        if (window.TWP_GAS) window.TWP_GAS.enqueueOfflineScore(record);
+        if (syncBox) syncBox.className = "p-3.5 bg-amber-50 border border-amber-200 text-amber-800 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-2 mb-5";
+        if (syncStatusText) syncStatusText.innerHTML = '💾 บันทึกคะแนนในเครื่องแล้ว และเข้าคิวซิงค์อัตโนมัติเมื่อออนไลน์ (' + ((err && err.code) || 'OFFLINE') + ')';
       }
     }
 
@@ -3769,37 +2576,52 @@
     /**
      * Auto-lookup student details when typing email in Student Login Tab
      */
+    let _emailLookupTimer = null;
     function onStudentLoginEmailInput(emailInput) {
       const email = (emailInput || '').toLowerCase().trim();
       const banner = document.getElementById('loginEmailMatchBanner');
       const nameEl = document.getElementById('loginMatchName');
       const detailsEl = document.getElementById('loginMatchDetails');
       const firstNotice = document.getElementById('loginFirstTimeNotice');
-      
       if (!banner) return;
+
+      const renderMatch = (m, hasPw) => {
+        const esc = window.TWP_GAS ? window.TWP_GAS.escapeHtml : (s => String(s || ''));
+        if (nameEl) nameEl.innerText = m.name || '-';
+        if (detailsEl) {
+          detailsEl.innerHTML = '<span>โรงเรียน: <strong>' + esc(m.school || '-') + '</strong></span> • <span>ชั้น: <strong>' + esc(m.gradeClass || '-') + '</strong></span>';
+        }
+        if (firstNotice) {
+          if (!hasPw) firstNotice.classList.remove('hidden');
+          else firstNotice.classList.add('hidden');
+        }
+        banner.classList.remove('hidden');
+      };
 
       if (!email || email.length < 3) {
         banner.classList.add('hidden');
         return;
       }
 
-      // Search in students database
       const matched = studentsDbCache.find(s => (s.email || '').toLowerCase().trim() === email);
       if (matched) {
-        if (nameEl) nameEl.innerText = matched.name;
-        if (detailsEl) {
-          detailsEl.innerHTML = '<span>โรงเรียน: <strong>' + (matched.school || '-') + '</strong></span> • <span>ชั้น: <strong>' + (matched.gradeClass || '-') + '</strong></span>' + (matched.province ? ' • <span>(' + matched.province + ')</span>' : '');
-        }
-        if (firstNotice) {
-          if (!matched.password || matched.password === '123456') {
-            firstNotice.classList.remove('hidden');
-          } else {
-            firstNotice.classList.add('hidden');
+        renderMatch(matched, Boolean(matched.password));
+        return;
+      }
+
+      banner.classList.add('hidden');
+      clearTimeout(_emailLookupTimer);
+      if (email.includes('@') && email.includes('.') && googleAppsScriptUrl && window.TWP_GAS) {
+        _emailLookupTimer = setTimeout(async () => {
+          try {
+            const res = await window.TWP_GAS.get('lookupStudentByEmail', { email: email }, 12000);
+            if (res && res.found && res.student) {
+              renderMatch(res.student, Boolean(res.student.hasPassword));
+            }
+          } catch (e) {
+            // Silent fallback to submit-time verification
           }
-        }
-        banner.classList.remove('hidden');
-      } else {
-        banner.classList.add('hidden');
+        }, 450);
       }
     }
 
@@ -4003,8 +2825,7 @@
           showToast('กำลังซิงค์รายชื่อขึ้น Google Sheet (Students_DB)...', 'info');
           const res = await fetch(googleAppsScriptUrl, {
             method: 'POST',
-            body: JSON.stringify({
-              action: 'batchImportStudents',
+            body: JSON.stringify({ action: 'batchImportStudents', token: window.TWP_GAS ? window.TWP_GAS.getTeacherToken() : '',
               students: stagedImportStudents
             }),
             headers: { 'Content-Type': 'text/plain;charset=utf-8' }
@@ -4559,7 +3380,7 @@
      * =========================================================================
      */
     // Embedded Die-cut TWP Logo Base64 for instant canvas rendering without tainted canvas
-    const TWP_LOGO_BASE64 = "data:image/png;base64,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";
+    const TWP_LOGO_BASE64 = (window.TWP_APP_CONFIG && window.TWP_APP_CONFIG.LOGO_BASE64) || '';
     const twpCertLogoImage = new Image();
     twpCertLogoImage.src = TWP_LOGO_BASE64;
 
@@ -4663,11 +3484,12 @@
         ctx.stroke();
       });
 
-      // 4. TOP EMBLEM: Die-cut TWP Logo
-      const logoW = 82;
-      const logoH = 82;
+      // 4. TOP EMBLEM: TWP nex Logo (Aspect-Ratio Preserved)
       const drawLogo = (img) => {
-        ctx.drawImage(img, (w - logoW) / 2, 54, logoW, logoH);
+        const targetH = 58;
+        const ratio = (img.naturalWidth && img.naturalHeight) ? (img.naturalWidth / img.naturalHeight) : 3.077;
+        const logoW = Math.round(targetH * ratio);
+        ctx.drawImage(img, (w - logoW) / 2, 62, logoW, targetH);
       };
       if (twpCertLogoImage.complete && twpCertLogoImage.naturalWidth > 0) {
         drawLogo(twpCertLogoImage);
@@ -4678,20 +3500,20 @@
       // 5. COMPANY TITLE: บริษัท สำนักพิมพ์ ไทยวัฒนาพานิช จำกัด
       ctx.textAlign = 'center';
       ctx.fillStyle = '#1e3a8a';
-      ctx.font = 'bold 24px Prompt, Sarabun, sans-serif';
+      ctx.font = 'bold 24px Sarabun, sans-serif';
       ctx.fillText('บริษัท สำนักพิมพ์ ไทยวัฒนาพานิช จำกัด', w / 2, 164);
 
       ctx.fillStyle = '#64748b';
-      ctx.font = 'bold 12px Prompt, Sarabun, sans-serif';
+      ctx.font = 'bold 12px Sarabun, sans-serif';
       ctx.fillText('THAI WATANA PANICH PUBLISHING CO., LTD.  •  EXCELLENCE IN EDUCATION', w / 2, 188);
 
       // 6. AWARD TITLE: เกียรติบัตรนี้มอบให้เพื่อแสดงว่า
       ctx.fillStyle = '#b45309';
-      ctx.font = 'bold 34px Prompt, Sarabun, sans-serif';
+      ctx.font = 'bold 34px Sarabun, sans-serif';
       ctx.fillText('เกียรติบัตรนี้มอบให้เพื่อแสดงว่า', w / 2, 246);
 
       ctx.fillStyle = '#1e293b';
-      ctx.font = 'bold 15px Prompt, Sarabun, sans-serif';
+      ctx.font = 'bold 15px Sarabun, sans-serif';
       ctx.fillText('CERTIFICATE OF ACADEMIC ACHIEVEMENT', w / 2, 274);
 
       // Decorative Divider with Gold Diamond
@@ -4722,22 +3544,22 @@
       if (statusObj.unit7.done) completedUnits++;
       if (statusObj.unit8.done) completedUnits++;
 
-      const rawStudentName = certData.studentName || (studentProfile && studentProfile.name) || 'ด.ช. ศักดิ์ดา มุ่งมั่น';
+      const rawStudentName = certData.studentName || (studentProfile && studentProfile.name) || 'นักเรียน (ยังไม่ระบุชื่อ)';
       const revealInfo = getProgressiveRevealedName(rawStudentName, completedUnits, 4);
 
       if (revealInfo.isComplete) {
         // Complete 100% Name
         ctx.fillStyle = '#1e3a8a';
-        ctx.font = 'bold 44px Prompt, Sarabun, sans-serif';
+        ctx.font = 'bold 44px Sarabun, sans-serif';
         ctx.fillText(revealInfo.full, w / 2, 362);
       } else {
         // Progressive Partial Name Reveal with Stylish Placeholder Mask
-        ctx.font = 'bold 42px Prompt, Sarabun, sans-serif';
+        ctx.font = 'bold 42px Sarabun, sans-serif';
         const revealedText = revealInfo.revealed;
         const maskedText = (revealInfo.masked ? ' ' + revealInfo.masked : '');
         
         const revWidth = ctx.measureText(revealedText).width;
-        ctx.font = '32px Prompt, sans-serif';
+        ctx.font = '32px Sarabun, sans-serif';
         const maskWidth = ctx.measureText(maskedText).width;
         const totalWidth = revWidth + maskWidth;
         const startX = (w - totalWidth) / 2;
@@ -4745,7 +3567,7 @@
         // Draw revealed portion in Deep Navy
         ctx.textAlign = 'left';
         ctx.fillStyle = '#1e3a8a';
-        ctx.font = 'bold 42px Prompt, Sarabun, sans-serif';
+        ctx.font = 'bold 42px Sarabun, sans-serif';
         ctx.fillText(revealedText, startX, 362);
 
         // Draw masked mystery portion in Soft Amber Gold Dots
@@ -4756,7 +3578,7 @@
 
         // Sub-badge under name on Canvas: Progress indicator
         ctx.fillStyle = '#b45309';
-        ctx.font = 'bold 14px Prompt, Sarabun, sans-serif';
+        ctx.font = 'bold 14px Sarabun, sans-serif';
         ctx.fillText(`🔒 ชื่อกำลังปลดล็อก ${revealInfo.pct}% (${revealInfo.completedCount}/4 บท) • ทำแบบฝึกหัดต่อเพื่อปลดล็อกชื่อเต็ม`, w / 2, 396);
 
         // Subtle background watermark: IN PROGRESS
@@ -4764,7 +3586,7 @@
         ctx.translate(w / 2, h / 2 + 50);
         ctx.rotate(-Math.PI / 16);
         ctx.fillStyle = 'rgba(217, 119, 6, 0.05)';
-        ctx.font = 'bold 80px Prompt, sans-serif';
+        ctx.font = 'bold 80px Sarabun, sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText(`IN PROGRESS • ${revealInfo.pct}% UNLOCKED`, 0, 0);
         ctx.restore();
@@ -4772,21 +3594,21 @@
 
       // 8. SCHOOL & GRADE
       ctx.fillStyle = '#334155';
-      ctx.font = '20px Prompt, Sarabun, sans-serif';
-      const schoolStr = `${certData.school || 'โรงเรียนสวนกุหลาบวิทยาลัย'} (ระดับชั้น ${certData.gradeClass || 'ม.1'})`;
+      ctx.font = '20px Sarabun, sans-serif';
+      const schoolStr = `${certData.school || 'สถานศึกษา'} (ระดับชั้น ${certData.gradeClass || 'ม.1'})`;
       ctx.fillText(schoolStr, w / 2, 404);
 
       // 9. ACHIEVEMENT STATEMENT
       ctx.fillStyle = '#475569';
-      ctx.font = '19px Prompt, Sarabun, sans-serif';
+      ctx.font = '19px Sarabun, sans-serif';
       ctx.fillText('ได้ผ่านการทำแบบฝึกหัดทบทวนบทเรียนภาษาอังกฤษออนไลน์', w / 2, 458);
 
       ctx.fillStyle = '#1d4ed8';
-      ctx.font = 'bold 22px Prompt, Sarabun, sans-serif';
+      ctx.font = 'bold 22px Sarabun, sans-serif';
       ctx.fillText('หลักสูตร Get INVOLVED! ชั้นมัธยมศึกษาปีที่ 1 ครบทุกหน่วยการเรียนรู้ (Unit 5 - 8)', w / 2, 496);
 
       ctx.fillStyle = '#047857';
-      ctx.font = 'bold 20px Prompt, Sarabun, sans-serif';
+      ctx.font = 'bold 20px Sarabun, sans-serif';
       ctx.fillText(`ผลการประเมินคะแนนเฉลี่ยรวม: ${certData.averageScore || '88.5%'}`, w / 2, 534);
 
       // 10. SERIAL NUMBER & ISSUE DATE BOX
@@ -4797,8 +3619,8 @@
       ctx.strokeRect(240, 565, w - 480, 50);
 
       ctx.fillStyle = '#64748b';
-      ctx.font = '14px Prompt, Sarabun, sans-serif';
-      ctx.fillText(`รหัสเกียรติบัตร (Serial No.): ${certData.certId || 'CERT-TWP-2569-0001'}   |   วันที่ออกเกียรติบัตร: ${certData.issueDate || 'ตุลาคม 2569'}`, w / 2, 596);
+      ctx.font = '14px Sarabun, sans-serif';
+      ctx.fillText(`รหัสเกียรติบัตร (Serial No.): ${certData.certId || 'PENDING'}   |   วันที่ออกเกียรติบัตร: ${certData.issueDate || 'ตุลาคม 2569'}`, w / 2, 596);
 
       // 11. SIGNATURE BLOCK (LEFT)
       // Signature Script
@@ -4816,12 +3638,12 @@
 
       // Title: ประธานฝ่ายวิชาการและเทคโนโลยีการศึกษา
       ctx.fillStyle = '#1e293b';
-      ctx.font = 'bold 16px Prompt, Sarabun, sans-serif';
+      ctx.font = 'bold 16px Sarabun, sans-serif';
       ctx.fillText('ประธานฝ่ายวิชาการและเทคโนโลยีการศึกษา', 330, 730);
 
       // Company: บริษัท สำนักพิมพ์ ไทยวัฒนาพานิช จำกัด
       ctx.fillStyle = '#475569';
-      ctx.font = '14px Prompt, Sarabun, sans-serif';
+      ctx.font = '14px Sarabun, sans-serif';
       ctx.fillText('บริษัท สำนักพิมพ์ ไทยวัฒนาพานิช จำกัด', 330, 754);
 
       // 12. OFFICIAL SEAL (RIGHT)
@@ -4845,10 +3667,12 @@
       ctx.arc(sealX, sealY, sealR - 6, 0, Math.PI * 2);
       ctx.fill();
 
-      // Small TWP die-cut logo inside seal
-      const sealLogoSize = 44;
+      // TWP nex logo inside official seal (Aspect-Ratio Preserved)
       const drawSealLogo = (img) => {
-        ctx.drawImage(img, sealX - sealLogoSize / 2, sealY - 32, sealLogoSize, sealLogoSize);
+        const maxW = 74;
+        const ratio = (img.naturalWidth && img.naturalHeight) ? (img.naturalWidth / img.naturalHeight) : 3.077;
+        const logoH = Math.round(maxW / ratio);
+        ctx.drawImage(img, sealX - maxW / 2, sealY - 22, maxW, logoH);
       };
       if (twpCertLogoImage.complete && twpCertLogoImage.naturalWidth > 0) {
         drawSealLogo(twpCertLogoImage);
@@ -4858,9 +3682,9 @@
 
       // Seal text
       ctx.fillStyle = '#92400e';
-      ctx.font = 'bold 9px Prompt, sans-serif';
+      ctx.font = 'bold 9px Sarabun, sans-serif';
       ctx.fillText('TWP OFFICIAL SEAL', sealX, sealY + 22);
-      ctx.font = 'bold 8px Prompt, sans-serif';
+      ctx.font = 'bold 8px Sarabun, sans-serif';
       ctx.fillText('VERIFIED 2569', sealX, sealY + 34);
     }
 
@@ -4919,7 +3743,7 @@
       if (statusObj.unit7.done) completedUnits++;
       if (statusObj.unit8.done) completedUnits++;
 
-      const rawStudentName = certObj.studentName || (studentProfile && studentProfile.name) || 'ด.ช. ศักดิ์ดา มุ่งมั่น';
+      const rawStudentName = certObj.studentName || (studentProfile && studentProfile.name) || 'นักเรียน (ยังไม่ระบุชื่อ)';
       const revealInfo = getProgressiveRevealedName(rawStudentName, completedUnits, 4);
 
       // Quest Banner Updates
@@ -5083,14 +3907,30 @@
       document.getElementById('teacherAuthModal').classList.add('hidden');
     }
 
-    function checkTeacherPin() {
-      const pin = document.getElementById('inputTeacherPin').value.trim();
-      if (pin === teacherPin) {
-        hidePinError();
-        closeTeacherAuthModal();
-        openTeacherDashboard();
-      } else {
-        showPinError('รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง', 5000);
+    async function checkTeacherPin() {
+      const pinInput = document.getElementById('inputTeacherPin');
+      const pin = (pinInput ? pinInput.value : '').trim();
+      if (!pin) {
+        showPinError('กรุณาระบุรหัสผ่านคุณครู', 5000);
+        return;
+      }
+      if (!googleAppsScriptUrl) {
+        showPinError('ยังไม่ได้เชื่อมต่อ Google Apps Script URL สำหรับตรวจสอบสิทธิ์ฝั่ง Server', 5000);
+        return;
+      }
+      try {
+        const data = await window.TWP_GAS.post('teacherLogin', { pin: pin }, 20000);
+        if (data && (data.ok || data.status === 'success')) {
+          if (data.token) window.TWP_GAS.setTeacherToken(data.token);
+          hidePinError();
+          closeTeacherAuthModal();
+          openTeacherDashboard();
+          if (typeof syncStudentsFromSheet === 'function') syncStudentsFromSheet(true);
+        } else {
+          showPinError((data && data.message) || 'รหัสผ่านคุณครูไม่ถูกต้อง', 5000);
+        }
+      } catch (err) {
+        showPinError((err && err.message) || 'ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์เพื่อตรวจรหัสผ่านได้', 5000);
       }
     }
 
@@ -5282,7 +4122,7 @@
      */
     function downloadStudentTemplateCSV() {
       const headers = ["StudentID", "FullName", "School", "GradeClass", "No", "Email", "Password", "Status"];
-      const dataToExport = (studentsDbCache && studentsDbCache.length > 0) ? studentsDbCache : INITIAL_STUDENTS_LIST;
+      const dataToExport = (studentsDbCache && studentsDbCache.length > 0) ? studentsDbCache : [];
       const rows = dataToExport.map((s, idx) => [
         s.studentId || `STD-${String(idx + 1).padStart(3, '0')}`,
         s.name || '',
@@ -5344,7 +4184,7 @@
       if (loginsCache.length > 500) loginsCache.pop();
       try {
         localStorage.setItem(LS_LOGIN_LOGS, JSON.stringify(loginsCache));
-      } catch(e) {}
+      } catch (e) { console.warn('Local storage notice:', e && e.message); }
 
       // Background Sync to Google Sheet (Login_Logs Tab)
       if (googleAppsScriptUrl) {
@@ -5577,8 +4417,7 @@
         try {
           await fetch(googleAppsScriptUrl, {
             method: 'POST',
-            body: JSON.stringify({
-              action: 'updateTeacherFeedback',
+            body: JSON.stringify({ action: 'updateTeacherFeedback', token: window.TWP_GAS ? window.TWP_GAS.getTeacherToken() : '',
               submissionId: currentFeedbackSubmissionId,
               teacherFeedback: feedback
             }),
@@ -5782,16 +4621,24 @@
       }
     }
 
-    function changeTeacherPin() {
-      const newPin = document.getElementById('settingNewPin').value.trim();
+    async function changeTeacherPin() {
+      const newPinEl = document.getElementById('settingNewPin');
+      const newPin = (newPinEl ? newPinEl.value : '').trim();
       if (newPin.length < 4) {
         showToast('กรุณากำหนดรหัส PIN อย่างน้อย 4 หลัก', 'error');
         return;
       }
-      teacherPin = newPin;
-      localStorage.setItem(LS_TEACHER_PIN, newPin);
-      document.getElementById('settingNewPin').value = '';
-      showToast('อัปเดตรหัส PIN คุณครูเรียบร้อยแล้ว', 'success');
+      try {
+        const data = await window.TWP_GAS.post('updateTeacherPin', { newPin: newPin }, 20000);
+        if (data && (data.ok || data.status === 'success')) {
+          if (newPinEl) newPinEl.value = '';
+          showToast('อัปเดตรหัส PIN คุณครูฝั่ง Server เรียบร้อยแล้ว', 'success');
+        } else {
+          showToast((data && data.message) || 'ไม่สามารถเปลี่ยนรหัส PIN ได้ กรุณาเข้าสู่ระบบครูใหม่', 'error');
+        }
+      } catch (err) {
+        showToast((err && err.message) || 'เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ', 'error');
+      }
     }
 
     function exportScoresToCSV() {
@@ -5830,35 +4677,44 @@
       showToast('ดาวน์โหลดไฟล์ CSV เรียบร้อยแล้ว', 'success');
     }
 
-    function getGasFullCode() {
-      const el = document.getElementById('rawGasCode');
-      return el ? el.textContent.trim() : '';
+    let _cachedGasSource = '';
+    async function loadGasSourceAsync() {
+      if (_cachedGasSource) return _cachedGasSource;
+      try {
+        const res = await fetch('Code.gs?v=2.1.0');
+        if (res.ok) {
+          _cachedGasSource = await res.text();
+          return _cachedGasSource;
+        }
+      } catch (e) {
+        console.warn('Could not fetch Code.gs directly (e.g. file:// mode):', e && e.message);
+      }
+      return '// กรุณาเปิดไฟล์ Code.gs หรือ google-apps-script.txt ในโฟลเดอร์โปรเจกต์เพื่อคัดลอกโค้ด Apps Script v2.1.0';
     }
 
-    function copyGasCode() {
-      const code = getGasFullCode();
-      if (!code) {
-        showToast('ไม่พบเนื้อหาโค้ด Apps Script', 'error');
-        return;
-      }
+    function getGasFullCode() {
+      return _cachedGasSource || '// กรุณาเปิดไฟล์ Code.gs หรือ google-apps-script.txt ในโฟลเดอร์โปรเจกต์';
+    }
+
+    async function copyGasCode() {
+      const code = await loadGasSourceAsync();
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(code).then(() => {
-          showToast('คัดลอกโค้ด Google Apps Script v2.0 ทั้งหมดเรียบร้อยแล้ว! (Paste ลงชีตได้ทันที)', 'success');
-        }).catch(() => {
-          openGasCodeModal();
-        });
+          showToast('คัดลอกโค้ด Google Apps Script v2.1.0 เรียบร้อยแล้ว!', 'success');
+        }).catch(() => openGasCodeModal());
       } else {
         openGasCodeModal();
       }
     }
 
-    function openGasCodeModal() {
+    async function openGasCodeModal() {
       const modal = document.getElementById('gasCodeModal');
       const textarea = document.getElementById('gasCodeTextarea');
-      if (textarea) {
-        textarea.value = getGasFullCode();
-      }
       if (modal) modal.classList.remove('hidden');
+      if (textarea) {
+        textarea.value = 'กำลังโหลดโค้ด Code.gs (v2.1.0)...';
+        textarea.value = await loadGasSourceAsync();
+      }
     }
 
     function closeGasCodeModal() {
@@ -5868,21 +4724,22 @@
 
     function copyGasCodeFromModal() {
       const textarea = document.getElementById('gasCodeTextarea');
-      if (textarea) {
-        textarea.select();
-        try {
-          document.execCommand('copy');
-          showToast('คัดลอกโค้ด Google Apps Script ทั้งหมดเรียบร้อยแล้ว!', 'success');
-        } catch (e) {
+      if (!textarea) return;
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('คัดลอกโค้ด Google Apps Script v2.1.0 เรียบร้อยแล้ว!', 'success');
+      } catch (e) {
+        if (navigator.clipboard) {
           navigator.clipboard.writeText(textarea.value).then(() => {
-            showToast('คัดลอกโค้ด Google Apps Script ทั้งหมดเรียบร้อยแล้ว!', 'success');
+            showToast('คัดลอกโค้ด Google Apps Script v2.1.0 เรียบร้อยแล้ว!', 'success');
           });
         }
       }
     }
 
-    function downloadGasCodeFile() {
-      const code = getGasFullCode();
+    async function downloadGasCodeFile() {
+      const code = await loadGasSourceAsync();
       const blob = new Blob([code], { type: 'text/plain;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -5892,7 +4749,7 @@
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('ดาวน์โหลดไฟล์ Code.gs เรียบร้อยแล้ว', 'success');
+      showToast('ดาวน์โหลดไฟล์ Code.gs (v2.1.0) เรียบร้อยแล้ว', 'success');
     }
 
     /**
@@ -5940,1681 +4797,5 @@
       }, duration || 5000);
     }
   </script>
-
-<script type="text/plain" id="rawGasCode">
-/**
- * =========================================================================
- * Google Apps Script for Get INVOLVED! M.1 Online Exercise & E-Certificate System
- * ระบบแบบฝึกหัดออนไลน์และออกเกียรติบัตรอิเล็กทรอนิกส์ Get INVOLVED! ม.1 (ทวพ. - TWP)
- * เวอร์ชัน 2.0 (Account Authentication & Automated E-Certificate)
- * =========================================================================
- * 
- * คุณสมบัติสำคัญของระบบ:
- * 1. ฐานข้อมูลนักเรียน (Students_DB): อ้างอิงด้วยอีเมล (Email) และรหัสผ่าน ป้องกันคะแนนสับสน/ไม่ต่อเนื่อง
- *    - สามารถคัดลอกรายชื่อจาก Excel (.xlsx) มาวางในชีต Students_DB เพื่อสร้างฐานข้อมูลการ Login ได้ทันที
- * 2. บันทึกผลคะแนนรายข้อ (Scores_Log): เก็บประวัติการส่งงาน คะแนน วันเวลา และคำแนะนำครู
- * 3. ระบบออกเกียรติบัตรอัตโนมัติ (Certificates): เมื่อนักเรียนทำแบบฝึกหัดครบทั้ง 4 Units (5, 6, 7, 8)
- *    - บันทึกรหัสเกียรติบัตร (Serial Number), คะแนนเฉลี่ยรวม, วันที่ออกเกียรติบัตร
- *    - มีระบบส่งอีเมลแจ้งเตือนเกียรติบัตรถึงนักเรียนอัตโนมัติ (Automated Email Dispatch)
- * 4. การรักษาความปลอดภัยครู (Teacher_Config): เก็บรหัสผ่านครูในระบบ ปิดซ่อนรหัสผ่านจากหน้าจอ UI
- * 
- * วิธีการติดตั้ง (3 ขั้นตอนง่ายๆ):
- * 1. เปิด Google Sheets ใหม่ -> ไปที่เมนู "ส่วนขยาย" (Extensions) -> "Apps Script"
- * 2. ลบโค้ดเดิมออกทั้งหมด แล้ววางโค้ดไฟล์นี้ลงไปทั้งหมด -> กดบันทึก (Save)
- * 3. เลือกฟังก์ชัน "setupAllSheets" จากเมนูด้านบน แล้วกดปุ่ม "เรียกใช้" (Run) 1 ครั้ง
- *    (เพื่อสร้างและจัดรูปแบบชีตทั้ง 4 แผ่นให้อัตโนมัติ สวยงาม พร้อมใช้งานทันที)
- * 4. กดปุ่ม "ทำให้ใช้งานได้" (Deploy) -> "การทำให้ใช้งานได้รายการใหม่" (New deployment)
- *    - เลือกประเภท: "เว็บแอป" (Web app)
- *    - ดำเนินการในฐานะ: "ฉัน" (Execute as: Me)
- *    - ผู้ที่มีสิทธิ์เข้าถึง: "ทุกคน" (Who has access: Anyone) **สำคัญมาก ต้องเป็นทุกคน**
- *    - กด "ทำให้ใช้งานได้" (Deploy) แล้วคัดลอก URL ของเว็บแอป นำไปใส่ใน WebApp
- * =========================================================================
- */
-
-// ชื่อชีตหลักในระบบ
-const SHEET_STUDENTS = "Students_DB";
-const SHEET_NAME_BASE = "Name_base";
-const SHEET_LOGIN_LOGS = "Login_Logs";
-const SHEET_SCORES = "Scores_Log";
-const SHEET_CERTS = "Certificates";
-const SHEET_CONFIG = "Teacher_Config";
-
-/**
- * ฟังก์ชันสร้างและจัดรูปแบบตารางทั้งหมดอัตโนมัติ (รันครั้งแรกเมื่อติดตั้ง)
- */
-function setupAllSheets() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-
-  // 0. ชีตบัญชีรายชื่อหลัก (Name_base - ตรวจสอบและสร้างหากยังไม่มี)
-  let sheetNameBase = ss.getSheetByName(SHEET_NAME_BASE);
-  if (!sheetNameBase) {
-    sheetNameBase = ss.insertSheet(SHEET_NAME_BASE);
-    const nbHeaders = [
-      "รหัสนักเรียน (StudentID)",
-      "ชื่อ-นามสกุล (FullName)",
-      "โรงเรียน (School)",
-      "ระดับชั้น (GradeClass)",
-      "เลขที่ (No)",
-      "อีเมล (Email)"
-    ];
-    sheetNameBase.appendRow(nbHeaders);
-    formatHeaderRow(sheetNameBase, nbHeaders.length, "#1E40AF");
-    // ใส่ข้อมูลตั้งต้น 53 คน
-    const nbRows = initialStudents.map(s => [s[0], s[1], s[2], s[3], s[4], s[5]]);
-    sheetNameBase.getRange(2, 1, nbRows.length, 6).setValues(nbRows);
-  }
-
-  // 1. ชีตฐานข้อมูลนักเรียน (Students_DB)
-  let sheetStudents = ss.getSheetByName(SHEET_STUDENTS);
-  if (!sheetStudents) {
-    sheetStudents = ss.insertSheet(SHEET_STUDENTS);
-    const headers = [
-      "รหัสนักเรียน (StudentID)",
-      "ชื่อ-นามสกุล (FullName)",
-      "โรงเรียน (School)",
-      "ระดับชั้น/ห้อง (GradeClass)",
-      "เลขที่ (No)",
-      "อีเมลสำหรับเข้าสู่ระบบ (Email)",
-      "รหัสผ่าน (Password)",
-      "สถานะบัญชี (Status)",
-      "วันที่สร้างบัญชี (CreatedAt)"
-    ];
-    sheetStudents.appendRow(headers);
-    formatHeaderRow(sheetStudents, headers.length, "#1E3A8A"); // สีกรมท่า Navy
-
-    // นำเข้ารายชื่อนักเรียนตั้งต้น 53 คนจากเอกสารโครงการ (PDF Roster)
-    const initialStudents = [
-  [
-    "STD-001",
-    "พุฒิภัทร สิงห์บุตรดี",
-    "รร.เมืองกระบี่ (กระบี่)",
-    "ม.1",
-    "1",
-    "sawaddeeja020856@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-002",
-    "ด.ช.ปัณณ์ ปณกร",
-    "โรงเรียนเมืองกระบี่ (กระบี่)",
-    "ม.1",
-    "2",
-    "punnawit060257@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-003",
-    "ด.ญ.ณัฐนิชา บุญปลอด",
-    "โรงเรียนเมืองกระบี่ (กระบี่)",
-    "ม.1",
-    "3",
-    "natnichabunplod470@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-004",
-    "ด.ญ นวนิดา เจริญพร",
-    "โรงเรียนเมือง (กระบี่)",
-    "ม.1",
-    "4",
-    "tusdsannee3212@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-005",
-    "ด.ญ.ปัณณภัสร์ เพชรแขก",
-    "เมืองกระบี่ (กระบี่)",
-    "ม.1",
-    "5",
-    "chanyanuch2527@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-006",
-    "จิรัตน์กาล นาควิลัย",
-    "โรงเรียนเมืองกระบี่ (กระบี่)",
-    "ม.1",
-    "6",
-    "ciratntikalnakhwilay@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-007",
-    "ด.ญ.กุลทณพัชร์ ทิพย์มงคล",
-    "โรงเรียนเมืองกระบี่ (กระบี่)",
-    "ม.1",
-    "7",
-    "jaonai1153@hotmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-008",
-    "Phattarawadee Petchkerd",
-    "Muangkrabi School (กระบี่)",
-    "ม.1",
-    "8",
-    "Phattarawadee@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-009",
-    "ด.ญ.ธนัชชา ถ่ายย้วนกุล",
-    "เมืองกระบี่ (กระบี่)",
-    "ม.1",
-    "9",
-    "thanutcha.tai6486@ndlp.go.th",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-010",
-    "ภูริชชญา เนาวรัตน์",
-    "เมืองกระบี่ (กระบี่)",
-    "ม.1",
-    "10",
-    "Mikixdnoobztv@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-011",
-    "ด.ช ธนภัทร คงสีลัง",
-    "โรงเรียนเมืองกระบี่ (กระบี่)",
-    "ม.1",
-    "11",
-    "tonnum650@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-012",
-    "ด.ญ.ณพัชชนันท์ สิงห์อุไร",
-    "โรงเรียนบดินทรเดชา (สิงห์ สิงหเสนี) 2 (กรุงเทพมหานคร)",
-    "ม.1",
-    "12",
-    "naphatchanansingurai@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-013",
-    "ด.ช.พุฒิพัชร์ เพ็ชรจำรัส",
-    "โรงเรียนสาวิทยา (กรุงเทพมหานคร)",
-    "ม.1",
-    "13",
-    "puttisa22@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-014",
-    "ด.ช.จารุกิตติ์ แสนบุญรัตน์",
-    "โรงเรียนปะกงพิทยาคม (พังงา)",
-    "ม.1",
-    "14",
-    "phupha02022555@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-015",
-    "จารุกิตติ์ แสนบุญรัตน์",
-    "โรงเรียนปะกงพิทยาคม (พังงา)",
-    "ม.1",
-    "15",
-    "phupha02022555",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-016",
-    "ด.ช.พีรศุภ รักมิตร",
-    "โรงเรียนเมืองกระบี่ (สระบุรี)",
-    "ม.1",
-    "16",
-    "rphirsuph@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-017",
-    "ด.ญ.ปุณณดา โกละกะ",
-    "สุราษฎร์พิทยา (สุราษฎร์ธานี)",
-    "ม.1",
-    "17",
-    "punndakolaka351@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-018",
-    "ปุณณพัทธ ชูเพชร์",
-    "สุราษฎร์พิทยา (สุราษฎร์ธานี)",
-    "ม.1",
-    "18",
-    "Punn3101@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-019",
-    "ด.ญ ปิยฐดา โปยขุนทด",
-    "โรงเรียนโชคชัยสามัคคี (นครราชสีมา)",
-    "ม.2",
-    "19",
-    "mamew1025@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-020",
-    "ด.ญ.พลอยชมพู บุดดาแพน",
-    "โรงเรียนโชคชัยสามัคคี (นครราชสีมา)",
-    "ม.2",
-    "20",
-    "Phoychomphu10@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-021",
-    "พิชญธิดา ครองยศ",
-    "โกสุมวิทยาสรรค์ (มหาสารคาม)",
-    "ม.2",
-    "21",
-    "Phichayathida1002@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-022",
-    "พิชญดา อรุณรุ่งก้าวไกล",
-    "โกสุมวิทยาสรรค์ (มหาสารคาม)",
-    "ม.2",
-    "22",
-    "fahsai240855@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-023",
-    "ธมนวรรณ ดวงกางใต้",
-    "โรงเรียนโกสุมวิทยาสรรค์ (มหาสารคาม)",
-    "ม.2",
-    "23",
-    "nxngmaprang56@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-024",
-    "ด.ญสาวินี บุญเรืองขาว",
-    "โรงเรียนเมืองกระบี่ (กระบี่)",
-    "ม.3",
-    "24",
-    "sawinibuyreuxngkhaw705@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-025",
-    "นางสาวอริสสรา อินทรสุวรรณ",
-    "โรงเรียนสตรีทุ่งสง (นครศรีธรรมราช)",
-    "ม.3",
-    "25",
-    "ab0930724152@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-026",
-    "กัลยกร วัยวัฒน์",
-    "โรงเรียนสตรีทุ่งสง (นครศรีธรรมราช)",
-    "ม.3",
-    "26",
-    "p0951090517@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-027",
-    "Chuthamat Phankaeo",
-    "สตรีทุ่งสง (นครศรีธรรมราช)",
-    "ม.3",
-    "27",
-    "chuthamatphankaeo@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-028",
-    "จุฑามาศ พันธ์แก้ว",
-    "สตรีทุ่งสง (นครศรีธรรมราช)",
-    "ม.3",
-    "28",
-    "chuthamatphankaeo@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-029",
-    "ด.ญ.พิมพ์ศญา สามเกษร",
-    "ธัญบุรี (ปทุมธานี)",
-    "ม.3",
-    "29",
-    "tbs41951@tbs.ac.th",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-030",
-    "Chayanin Patchaphan",
-    "โรงเรียนดีบุกพังงาวิทยายน (พังงา)",
-    "ม.3",
-    "30",
-    "yaya.chayanin0109@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-031",
-    "น.ส.ปัณฑิตา สิงห์อุไร",
-    "นวมินทราชินูทิศสตรีวิทยา2 (กรุงเทพมหานคร)",
-    "ม.4",
-    "31",
-    "pantitasingurai@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-032",
-    "นางสาวบุญชญา ไชยแก่น",
-    "โรงเรียนเชียงใหม่คริสเตียน (เชียงใหม่)",
-    "ม.4",
-    "32",
-    "chiykaenbuychya@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-033",
-    "นายดนุสรณ์ เจ็กมะดัน",
-    "โรงเรียนเสิงสาง (นครราชสีมา)",
-    "ม.4",
-    "33",
-    "earthbaby5454@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-034",
-    "Natakon Phanchanghan",
-    "โรงเรียนสตรีทุ่งสง (นครศรีธรรมราช)",
-    "ม.4",
-    "34",
-    "nattakorn.pk393@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-035",
-    "นางสาววราภรณ์ ธิโกศรี",
-    "โรงเรียนธัญบุรี (ปทุมธานี)",
-    "ม.4",
-    "35",
-    "tbs41338@tbs.ac.th",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-036",
-    "สุกฤตา เลิกสันเทียะ",
-    "โรงเรียนธัญบุรี (ปทุมธานี)",
-    "ม.4",
-    "36",
-    "tbs41299@tbs.ac.th",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-037",
-    "ศศิธร",
-    "ธัญบุรี (ปทุมธานี)",
-    "ม.4",
-    "37",
-    "tbs43594@tbs.ac.th",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-038",
-    "กัญญ์ณัชชา แซ่ชิ้น",
-    "โรงเรียนธัญบุรี (ปทุมธานี)",
-    "ม.4",
-    "38",
-    "arisasarar@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-039",
-    "นลพรรณ์ แสงพงษ์พิทยา",
-    "บดินทรเดชา (สิงห์ สิงหเสนี) 2 (กรุงเทพมหานคร)",
-    "ม.5",
-    "39",
-    "baifernsaeng@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-040",
-    "นลพรรณ์ แสงพงษ์พิทยา",
-    "บดินทรเดชา 2 (กรุงเทพมหานคร)",
-    "ม.5",
-    "40",
-    "baifernsaeng2@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-041",
-    "ธีรภัทร เจริญผิว",
-    "โรงเรียนราชสีมาวิทยาลัย (นครราชสีมา)",
-    "ม.5",
-    "41",
-    "xxphoom98xx@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-042",
-    "นางสาวณิชากรกร่างสวัสดิ์",
-    "โรงเรียนบุญเหลือวิทยานุสรณ์ (นครราชสีมา)",
-    "ม.5",
-    "42",
-    "ksw.mild@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-043",
-    "กัลยาณี สุวรรณทา",
-    "บุญเหลือวิทยานุสรณ์ (นครราชสีมา)",
-    "ม.5",
-    "43",
-    "Kanlayaneesuwantha7@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-044",
-    "นายจักรพล หุนติราช",
-    "โรงเรียนเทศบาล๑(บูรพาวิทยากร) (นครราชสีมา)",
-    "ม.5",
-    "44",
-    "Cxllmetulip93@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-045",
-    "นภัทร ครุณรัมย์",
-    "หนองกี่พิทยาคม (บุรีรัมย์)",
-    "ม.5",
-    "45",
-    "napat210649@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-046",
-    "ไอดาภา ยุปานันท์",
-    "โรงเรียนธัญบุรี (ปทุมธานี)",
-    "ม.5",
-    "46",
-    "yupananidapha@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-047",
-    "น.ส.ชัญญาพัชญ์ โยธา",
-    "ระยองวิทยาคม (ระยอง)",
-    "ม.5",
-    "47",
-    "ryw41668@rayongwit.ac.th",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-048",
-    "นฤมล สอนสเกตุ",
-    "โรงเรียนราชประชาสมาสัยฝ่ายมัธยม รัชดาภิเษก ในพระบรมราชูปถัมภ์ (สมุทรปราการ)",
-    "ม.5",
-    "48",
-    "airf5548@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-049",
-    "พัชรินทร์ เรียบร้อย",
-    "วีรวัฒน์โยธิน (สุรินทร์)",
-    "ม.5",
-    "49",
-    "Patchxiirin36@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-050",
-    "Miss Waratchaya Sopha",
-    "โรงเรียนวีรวัฒน์โยธิน (สุรินทร์)",
-    "ม.5",
-    "50",
-    "varthyasopha@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-051",
-    "เนตรชนกกระแสงสิงห์",
-    "นวมินทราชูทิศ กรุงเทพ (กรุงเทพมหานคร)",
-    "ม.6",
-    "51",
-    "jommotomato@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-052",
-    "สุพัตรา บุญรวม",
-    "ทวพ (สุพัตรา ทดสอบ) (กาญจนบุรี)",
-    "ม.6",
-    "52",
-    "supattrabnk@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ],
-  [
-    "STD-053",
-    "นางสาวฐิดารัตน์ บุญราศรี",
-    "โยธินบำรุง (นครศรีธรรมราช)",
-    "ม.6",
-    "53",
-    "thidaratbunrasri@gmail.com",
-    "",
-    "Active",
-    "2026-10-09 00:00:00"
-  ]
-];
-    if (initialStudents.length > 0) {
-      sheetStudents.getRange(2, 1, initialStudents.length, 9).setValues(initialStudents);
-    }
-  }
-
-  // 1.5 ชีตบันทึกประวัติการเข้าสู่ระบบ (Login_Logs - New Tab Sheet ในไฟล์เดียวกัน)
-  let sheetLogins = ss.getSheetByName(SHEET_LOGIN_LOGS);
-  if (!sheetLogins) {
-    sheetLogins = ss.insertSheet(SHEET_LOGIN_LOGS);
-    const loginHeaders = [
-      "วันเวลาที่เข้าระบบ (Timestamp)",
-      "รหัสนักเรียน (StudentID)",
-      "ชื่อ-นามสกุล (FullName)",
-      "อีเมล (Email)",
-      "โรงเรียน (School)",
-      "ระดับชั้น/ห้อง (GradeClass)",
-      "ประเภทการเข้า (LoginType)",
-      "สถานะการเข้าสู่ระบบ (Status)"
-    ];
-    sheetLogins.appendRow(loginHeaders);
-    formatHeaderRow(sheetLogins, loginHeaders.length, "#0D9488"); // สีเขียวมรกต Teal
-  }
-
-  // 2. ชีตบันทึกคะแนน (Scores_Log)
-  let sheetScores = ss.getSheetByName(SHEET_SCORES);
-  if (!sheetScores) {
-    sheetScores = ss.insertSheet(SHEET_SCORES);
-    const headers = [
-      "วันเวลาที่ส่ง (Timestamp)",
-      "รหัสการส่ง (SubmissionID)",
-      "อีเมลนักเรียน (Email)",
-      "ชื่อ-นามสกุล (FullName)",
-      "โรงเรียน (School)",
-      "ระดับชั้น/ห้อง (GradeClass)",
-      "เลขที่ (No)",
-      "บทเรียน (Unit)",
-      "คะแนนที่ได้ (Score)",
-      "คะแนนเต็ม (TotalScore)",
-      "คิดเป็นร้อยละ (%)",
-      "สถานะการทำ (Status)",
-      "ข้อความถึงคุณครู (StudentNote)",
-      "คำแนะนำจากคุณครู (TeacherFeedback)",
-      "วันเวลาที่ครูตอบ (FeedbackDate)",
-      "คำตอบนักเรียน (AnswersJSON)"
-    ];
-    sheetScores.appendRow(headers);
-    formatHeaderRow(sheetScores, headers.length, "#1565C0"); // สีน้ำเงิน Royal Blue
-  }
-
-  // 3. ชีตประวัติเกียรติบัตร (Certificates)
-  let sheetCerts = ss.getSheetByName(SHEET_CERTS);
-  if (!sheetCerts) {
-    sheetCerts = ss.insertSheet(SHEET_CERTS);
-    const headers = [
-      "รหัสเกียรติบัตร (CertID)",
-      "อีเมลนักเรียน (Email)",
-      "ชื่อ-นามสกุล (FullName)",
-      "โรงเรียน (School)",
-      "ระดับชั้น/ห้อง (GradeClass)",
-      "บทเรียนที่สำเร็จ (CompletedUnits)",
-      "คะแนนเฉลี่ยรวม (%)",
-      "วันที่ออกเกียรติบัตร (IssueDate)",
-      "สถานะการส่งอีเมล (EmailStatus)",
-      "ลิงก์ไฟล์หรือเอกสาร (CertLink)"
-    ];
-    sheetCerts.appendRow(headers);
-    formatHeaderRow(sheetCerts, headers.length, "#047857"); // สีเขียวมรกต Emerald
-  }
-
-  // 4. ชีตการตั้งค่าระบบ (Teacher_Config)
-  let sheetConfig = ss.getSheetByName(SHEET_CONFIG);
-  if (!sheetConfig) {
-    sheetConfig = ss.insertSheet(SHEET_CONFIG);
-    const headers = ["ชื่อการตั้งค่า (Setting Key)", "ค่าที่บันทึก (Value)", "คำอธิบาย (Description)"];
-    sheetConfig.appendRow(headers);
-    formatHeaderRow(sheetConfig, headers.length, "#475569"); // สี Slate
-
-    sheetConfig.appendRow(["TEACHER_PIN", "1234", "รหัสผ่านเข้าใช้งาน Dashboard คุณครู"]);
-    sheetConfig.appendRow(["ADMIN_EMAIL", Session.getActiveUser().getEmail() || "", "อีเมลคุณครูผู้ดูแลระบบ"]);
-    sheetConfig.appendRow(["SYSTEM_VERSION", "v2.0.0", "เวอร์ชันของระบบ"]);
-  }
-
-  Logger.log("Setup All Sheets Completed Successfully!");
-}
-
-/**
- * ตัวช่วยจัดแต่งแถวหัวตารางให้อ่านง่าย สวยงาม
- */
-function formatHeaderRow(sheet, colCount, hexColor) {
-  const headerRange = sheet.getRange(1, 1, 1, colCount);
-  headerRange.setBackground(hexColor);
-  headerRange.setFontColor("#FFFFFF");
-  headerRange.setFontWeight("bold");
-  headerRange.setHorizontalAlignment("center");
-  sheet.setFrozenRows(1);
-  for (let c = 1; c <= colCount; c++) {
-    sheet.autoResizeColumn(c);
-  }
-}
-
-/**
- * =========================================================================
- * POST REQUEST ROUTER (รับคำขอส่งข้อมูลจาก WebApp)
- * =========================================================================
- */
-function doPost(e) {
-  try {
-    let payload;
-    if (e.postData && e.postData.contents) {
-      payload = JSON.parse(e.postData.contents);
-    } else {
-      payload = e.parameter;
-    }
-
-    const action = payload.action || "submitScore";
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
-
-    // ---------------------------------------------------------------------
-    // 1. ACTION: studentLogin (เข้าสู่ระบบด้วยอีเมลและรหัสผ่าน)
-    // ---------------------------------------------------------------------
-    if (action === "studentLogin") {
-      const email = String(payload.email || "").trim().toLowerCase();
-      const password = String(payload.password || "").trim();
-
-      if (!email || !password) {
-        return jsonResponse({ status: "error", message: "กรุณาระบุอีเมลและรหัสผ่านให้ครบถ้วน" });
-      }
-
-      const sheetStudents = ss.getSheetByName(SHEET_STUDENTS) || setupAllSheets() || ss.getSheetByName(SHEET_STUDENTS);
-      const studentData = sheetStudents.getDataRange().getValues();
-
-      let matchedStudent = null;
-      for (let i = 1; i < studentData.length; i++) {
-        const row = studentData[i];
-        const rowEmail = String(row[5] || "").trim().toLowerCase();
-        const rowPassword = String(row[6] || "").trim();
-        const rowStatus = String(row[7] || "Active").trim();
-
-        if (rowEmail === email) {
-          if (rowStatus.toLowerCase() === "suspended" || rowStatus === "ระงับ") {
-            return jsonResponse({ status: "error", message: "บัญชีนี้ถูกระงับการใช้งาน กรุณาติดต่อคุณครูผู้สอน" });
-          }
-
-          let isFirstTime = false;
-          // หากยังไม่มีรหัสผ่านในชีต (นักเรียนลงทะเบียนจาก PDF ครั้งแรก) ให้นำรหัสผ่านที่กรอกมาบันทึกทันที
-          if (!rowPassword && password) {
-            sheetStudents.getRange(i + 1, 7).setValue(password);
-            rowPassword = password;
-            isFirstTime = true;
-          }
-
-          if (rowPassword === password || (!rowPassword && password === "123456")) {
-            matchedStudent = {
-              studentId: row[0],
-              name: row[1],
-              school: row[2],
-              gradeClass: row[3],
-              studentNo: row[4],
-              email: row[5]
-            };
-
-            // บันทึกประวัติการเข้าระบบลง New Tab Sheet (Login_Logs) ในไฟล์เดียวกันทันที
-            recordLoginLog(ss, matchedStudent, isFirstTime ? "เข้าสู่ระบบครั้งแรก (ตั้งรหัสผ่าน)" : "เข้าสู่ระบบปกติ");
-            break;
-          }
-        }
-      }
-
-      if (!matchedStudent) {
-        // ตรวจสอบกับชีต Name_base (กรณีมีการเพิ่มหรือแก้ไขรายชื่อใน Name_base บน Google Sheet)
-        const nameBaseStudents = getStudentsFromNameBase(ss);
-        const nbMatched = nameBaseStudents.find(s => s.email && s.email.toLowerCase() === email);
-
-        if (nbMatched) {
-          // เพิ่มนักเรียนจาก Name_base เข้าสู่ Students_DB อัตโนมัติ พร้อมรหัสผ่านที่นักเรียนตั้ง
-          const newStudentId = nbMatched.studentId || ("STD-" + Utilities.formatDate(new Date(), "Asia/Bangkok", "yyMM") + "-" + Math.floor(100 + Math.random() * 900));
-          const createdAt = Utilities.formatDate(new Date(), "Asia/Bangkok", "yyyy-MM-dd HH:mm:ss");
-
-          sheetStudents.appendRow([
-            newStudentId,
-            nbMatched.name,
-            nbMatched.school,
-            nbMatched.gradeClass,
-            nbMatched.studentNo || "-",
-            email,
-            password,
-            "Active",
-            createdAt
-          ]);
-
-          matchedStudent = {
-            studentId: newStudentId,
-            name: nbMatched.name,
-            school: nbMatched.school,
-            gradeClass: nbMatched.gradeClass,
-            studentNo: nbMatched.studentNo || "-",
-            email: email
-          };
-
-          recordLoginLog(ss, matchedStudent, "เข้าสู่ระบบครั้งแรก (ซิงค์จาก Name_base)");
-        }
-      }
-
-      if (!matchedStudent) {
-        return jsonResponse({
-          status: "error",
-          message: "อีเมลหรือรหัสผ่านไม่ถูกต้อง หรือยังไม่มีรายชื่อในฐานข้อมูล Name_base / Students_DB"
-        });
-      }
-
-      // ดึงความคืบหน้าของบทเรียนที่นักเรียนคนนี้เคยทำไปแล้ว
-      const progress = getStudentUnitProgress(ss, email);
-
-      return jsonResponse({
-        status: "success",
-        message: "เข้าสู่ระบบสำเร็จ",
-        student: matchedStudent,
-        progress: progress
-      });
-    }
-
-    // ---------------------------------------------------------------------
-    // 1.5 ACTION: recordLoginLog (บันทึกประวัติการเข้าสู่ระบบลง New Tab Sheet: Login_Logs)
-    // ---------------------------------------------------------------------
-    if (action === "recordLoginLog" || action === "logAccess") {
-      const student = payload.student || {};
-      const loginType = payload.loginType || "เข้าสู่ระบบ";
-      recordLoginLog(ss, student, loginType);
-      return jsonResponse({
-        status: "success",
-        message: "บันทึกประวัติการเข้าระบบลงแท็บ Login_Logs เรียบร้อยแล้ว",
-        timestamp: Utilities.formatDate(new Date(), "Asia/Bangkok", "yyyy-MM-dd HH:mm:ss")
-      });
-    }
-
-    // ---------------------------------------------------------------------
-    // 2. ACTION: studentRegister (ลงทะเบียนนักเรียนใหม่)
-    // ---------------------------------------------------------------------
-    if (action === "studentRegister") {
-      const email = String(payload.email || "").trim().toLowerCase();
-      const password = String(payload.password || "").trim();
-      const name = String(payload.name || "").trim();
-      const school = String(payload.school || "").trim();
-      const gradeClass = String(payload.gradeClass || "").trim();
-      const studentNo = String(payload.studentNo || "").trim();
-
-      if (!email || !password || !name) {
-        return jsonResponse({ status: "error", message: "กรุณากรอกข้อมูลสำคัญ (อีเมล, รหัสผ่าน, ชื่อ-สกุล) ให้ครบถ้วน" });
-      }
-
-      const sheetStudents = ss.getSheetByName(SHEET_STUDENTS) || setupAllSheets() || ss.getSheetByName(SHEET_STUDENTS);
-      const studentData = sheetStudents.getDataRange().getValues();
-
-      for (let i = 1; i < studentData.length; i++) {
-        if (String(studentData[i][5] || "").trim().toLowerCase() === email) {
-          return jsonResponse({ status: "error", message: "อีเมลนี้ลงทะเบียนในระบบแล้ว กรุณาเข้าสู่ระบบด้วยรหัสผ่าน" });
-        }
-      }
-
-      const studentId = "STD-" + Utilities.formatDate(new Date(), "Asia/Bangkok", "yyMM") + "-" + Math.floor(100 + Math.random() * 900);
-      const createdAt = Utilities.formatDate(new Date(), "Asia/Bangkok", "yyyy-MM-dd HH:mm:ss");
-
-      sheetStudents.appendRow([
-        studentId,
-        name,
-        school,
-        gradeClass,
-        studentNo,
-        email,
-        password,
-        "Active",
-        createdAt
-      ]);
-
-      return jsonResponse({
-        status: "success",
-        message: "ลงทะเบียนนักเรียนสำเร็จ",
-        student: { studentId, name, school, gradeClass, studentNo, email }
-      });
-    }
-
-    // ---------------------------------------------------------------------
-    // 2.5 ACTION: batchImportStudents (นำเข้ารายชื่อนักเรียนจาก Excel/CSV สู่ระบบ)
-    // ---------------------------------------------------------------------
-    if (action === "batchImportStudents") {
-      const students = Array.isArray(payload.students) ? payload.students : [];
-      if (students.length === 0) {
-        return jsonResponse({ status: "error", message: "ไม่พบข้อมูลรายชื่อนักเรียนในคำขอ" });
-      }
-
-      const sheetStudents = ss.getSheetByName(SHEET_STUDENTS) || setupAllSheets() || ss.getSheetByName(SHEET_STUDENTS);
-      const studentData = sheetStudents.getDataRange().getValues();
-
-      // Build email and ID map for fast lookup and updating
-      const emailRowMap = {};
-      const idRowMap = {};
-      for (let i = 1; i < studentData.length; i++) {
-        const rowEmail = String(studentData[i][5] || "").trim().toLowerCase();
-        const rowId = String(studentData[i][0] || "").trim();
-        if (rowEmail) emailRowMap[rowEmail] = i + 1; // 1-based row index
-        if (rowId) idRowMap[rowId] = i + 1;
-      }
-
-      let insertedCount = 0;
-      let updatedCount = 0;
-      const nowStr = Utilities.formatDate(new Date(), "Asia/Bangkok", "yyyy-MM-dd HH:mm:ss");
-
-      students.forEach(function(s) {
-        const studentId = s.studentId || ("STD-" + Math.floor(1000 + Math.random() * 9000));
-        const name = s.name || "";
-        const school = s.school + (s.province ? (" (" + s.province + ")") : "");
-        const gradeClass = s.gradeClass || "ม.1";
-        const studentNo = s.studentNo || "";
-        const email = String(s.email || "").trim().toLowerCase();
-        const password = s.password || "";
-        const status = s.status || "Active";
-        const createdAt = s.createdAt || nowStr;
-
-        const targetRow = (email && emailRowMap[email]) || (studentId && idRowMap[studentId]);
-
-        if (targetRow) {
-          // Update existing row (preserve existing password if new is empty)
-          const existingPassword = studentData[targetRow - 1][6];
-          const finalPassword = password || existingPassword || "";
-          sheetStudents.getRange(targetRow, 1, 1, 9).setValues([[
-            studentId, name, school, gradeClass, studentNo, email, finalPassword, status, createdAt
-          ]]);
-          updatedCount++;
-        } else {
-          // Append new student row
-          sheetStudents.appendRow([
-            studentId, name, school, gradeClass, studentNo, email, password, status, createdAt
-          ]);
-          if (email) emailRowMap[email] = sheetStudents.getLastRow();
-          if (studentId) idRowMap[studentId] = sheetStudents.getLastRow();
-          insertedCount++;
-        }
-      });
-
-      return jsonResponse({
-        status: "success",
-        message: "นำเข้ารายชื่อนักเรียนสำเร็จ (เพิ่มใหม่ " + insertedCount + " คน, อัปเดต " + updatedCount + " คน)",
-        insertedCount: insertedCount,
-        updatedCount: updatedCount
-      });
-    }
-
-    // ---------------------------------------------------------------------
-    // 3. ACTION: submitScore (บันทึกคะแนน และ ตรวจสอบเงื่อนไขออก E-Certificate)
-    // ---------------------------------------------------------------------
-    if (action === "submitScore") {
-      const sheetScores = ss.getSheetByName(SHEET_SCORES) || setupAllSheets() || ss.getSheetByName(SHEET_SCORES);
-
-      const timestamp = Utilities.formatDate(new Date(), "Asia/Bangkok", "yyyy-MM-dd HH:mm:ss");
-      const submissionId = payload.submissionId || ("SUB-" + Utilities.formatDate(new Date(), "Asia/Bangkok", "yyyyMMdd-HHmmss") + "-" + Math.floor(1000 + Math.random() * 9000));
-      const email = String(payload.email || payload.studentEmail || "").trim().toLowerCase();
-      const studentName = payload.studentName || "";
-      const school = payload.school || "";
-      const gradeClass = payload.gradeClass || "";
-      const studentNo = payload.studentNo || "";
-      const unit = payload.unit || "";
-      const score = Number(payload.score) || 0;
-      const totalScore = Number(payload.totalScore) || 0;
-      const percentage = totalScore > 0 ? ((score / totalScore) * 100).toFixed(1) + "%" : "0%";
-      const status = payload.isEarlyExit ? "เลิกทำก่อน" : "ทำครบ 100%";
-      const studentNote = payload.studentNote || "";
-      const teacherFeedback = payload.teacherFeedback || "";
-      const teacherFeedbackDate = payload.teacherFeedbackDate || "";
-      const answersJson = typeof payload.answers === "object" ? JSON.stringify(payload.answers) : (payload.answers || "");
-
-      // ป้องกันการส่งซ้ำ
-      const data = sheetScores.getDataRange().getValues();
-      let existingRow = -1;
-      for (let i = 1; i < data.length; i++) {
-        if (data[i][1] === submissionId) {
-          existingRow = i + 1;
-          break;
-        }
-      }
-
-      const rowData = [
-        timestamp,
-        submissionId,
-        email,
-        studentName,
-        school,
-        gradeClass,
-        studentNo,
-        unit,
-        score,
-        totalScore,
-        percentage,
-        status,
-        studentNote,
-        teacherFeedback,
-        teacherFeedbackDate,
-        answersJson
-      ];
-
-      if (existingRow > 0) {
-        sheetScores.getRange(existingRow, 1, 1, rowData.length).setValues([rowData]);
-      } else {
-        sheetScores.appendRow(rowData);
-      }
-
-      // ตรวจสอบเงื่อนไขการได้รับ E-Certificate:
-      // ต้องทำแบบฝึกหัดครบทั้ง 4 Units (Unit 5, Unit 6, Unit 7, Unit 8) แบบครบสมบูรณ์
-      let certificateData = null;
-      if (email) {
-        certificateData = checkAndIssueCertificate(ss, email, studentName, school, gradeClass);
-      }
-
-      return jsonResponse({
-        status: "success",
-        message: "บันทึกผลคะแนนเรียบร้อยแล้ว",
-        submissionId: submissionId,
-        timestamp: timestamp,
-        certificate: certificateData
-      });
-    }
-
-    // ---------------------------------------------------------------------
-    // 4. ACTION: sendCertificateEmail (ส่งอีเมลแจ้งเตือนเกียรติบัตรให้นักเรียน)
-    // ---------------------------------------------------------------------
-    if (action === "sendCertificateEmail") {
-      const email = String(payload.email || "").trim().toLowerCase();
-      const certId = payload.certId || "";
-      const studentName = payload.studentName || "";
-      const school = payload.school || "";
-      const avgScore = payload.avgScore || "";
-
-      if (!email) {
-        return jsonResponse({ status: "error", message: "ไม่พบอีเมลผู้รับ" });
-      }
-
-      const subject = `🏆 เกียรติบัตรออนไลน์ Get INVOLVED! ม.1 — ${studentName}`;
-      const htmlBody = `
-        <div style="font-family: 'Sarabun', 'Prompt', Arial, sans-serif; max-width: 650px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
-          <div style="background: linear-gradient(135deg, #1e3a8a, #1d4ed8); padding: 32px 24px; text-align: center; color: #ffffff;">
-            <h1 style="margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.5px;">ยินดีด้วยกับความสำเร็จของคุณ!</h1>
-            <p style="margin: 8px 0 0; font-size: 14px; opacity: 0.9;">แบบฝึกหัดภาษาอังกฤษออนไลน์ Get INVOLVED! ม.1 (ทวพ. - TWP)</p>
-          </div>
-          
-          <div style="padding: 32px 24px; color: #1e293b;">
-            <p style="font-size: 16px; line-height: 1.6; margin-top: 0;">
-              เรียน <strong>${studentName}</strong>,
-            </p>
-            <p style="font-size: 14px; line-height: 1.7; color: #475569;">
-              คุณได้ทำแบบฝึกหัดทบทวนบทเรียนภาษาอังกฤษ ชั้นมัธยมศึกษาปีที่ 1 ครบทุกหน่วยการเรียนรู้ (Unit 5 - 8) สมบูรณ์เรียบร้อยแล้ว ระบบได้ออกเกียรติบัตรอิเล็กทรอนิกส์ (E-Certificate) ประจำตัวคุณเป็นที่เรียบร้อย:
-            </p>
-            
-            <div style="background: #f8fafc; border: 2px dashed #cbd5e1; border-radius: 12px; padding: 20px; margin: 24px 0; text-align: center;">
-              <div style="font-size: 12px; font-weight: bold; color: #64748b; text-transform: uppercase;">รหัสเกียรติบัตรอ้างอิง (Serial Number)</div>
-              <div style="font-size: 22px; font-weight: 800; color: #1d4ed8; font-family: monospace; margin: 6px 0;">${certId}</div>
-              <div style="font-size: 13px; color: #334155;">โรงเรียน: <strong>${school}</strong> | คะแนนเฉลี่ยรวม: <strong>${avgScore}</strong></div>
-            </div>
-
-            <p style="font-size: 13px; color: #64748b; line-height: 1.6;">
-              💡 คุณสามารถเปิดเว็บแอปพลิเคชันเพื่อดูภาพเกียรติบัตรฉบับเต็มและดาวน์โหลดไฟล์ภาพคุณภาพสูงเก็บไว้ในเครื่องได้ตลอดเวลา
-            </p>
-            
-            <div style="margin-top: 32px; padding-top: 20px; border-top: 1px solid #f1f5f9; text-align: center; font-size: 12px; color: #94a3b8;">
-              บริษัท สำนักพิมพ์ ไทยวัฒนาพานิช จำกัด (ทวพ.) • โครงการติวเทอมสอง Get INVOLVED! ม.1
-            </div>
-          </div>
-        </div>
-      `;
-
-      try {
-        MailApp.sendEmail({
-          to: email,
-          subject: subject,
-          htmlBody: htmlBody
-        });
-
-        // อัปเดตสถานะในชีต Certificates
-        const sheetCerts = ss.getSheetByName(SHEET_CERTS);
-        if (sheetCerts) {
-          const certsData = sheetCerts.getDataRange().getValues();
-          for (let i = 1; i < certsData.length; i++) {
-            if (String(certsData[i][0]).trim() === certId || String(certsData[i][1]).trim().toLowerCase() === email) {
-              sheetCerts.getRange(i + 1, 9).setValue("ส่งอีเมลแล้ว (Sent: " + Utilities.formatDate(new Date(), "Asia/Bangkok", "yyyy-MM-dd HH:mm") + ")");
-              break;
-            }
-          }
-        }
-
-        return jsonResponse({ status: "success", message: `ส่งอีเมลเกียรติบัตรไปยัง ${email} สำเร็จแล้ว` });
-      } catch (mailErr) {
-        return jsonResponse({ status: "warning", message: `บันทึกข้อมูลเกียรติบัตรแล้ว แต่ไม่สามารถส่งอีเมลได้: ${mailErr.toString()}` });
-      }
-    }
-
-    // ---------------------------------------------------------------------
-    // 5. ACTION: updateTeacherFeedback (ครูส่งข้อเสนอแนะกลับหานักเรียน)
-    // ---------------------------------------------------------------------
-    if (action === "updateTeacherFeedback") {
-      const submissionId = payload.submissionId;
-      const feedback = payload.teacherFeedback || "";
-      const feedbackDate = Utilities.formatDate(new Date(), "Asia/Bangkok", "yyyy-MM-dd HH:mm:ss");
-
-      const sheetScores = ss.getSheetByName(SHEET_SCORES);
-      if (!sheetScores) return jsonResponse({ status: "error", message: "ไม่พบชีตคะแนน" });
-
-      const data = sheetScores.getDataRange().getValues();
-      let foundRow = -1;
-      for (let i = 1; i < data.length; i++) {
-        if (data[i][1] === submissionId) {
-          foundRow = i + 1;
-          break;
-        }
-      }
-
-      if (foundRow > 0) {
-        sheetScores.getRange(foundRow, 14).setValue(feedback); // Column N
-        sheetScores.getRange(foundRow, 15).setValue(feedbackDate); // Column O
-        return jsonResponse({ status: "success", message: "บันทึกข้อเสนอแนะเรียบร้อยแล้ว", feedbackDate: feedbackDate });
-      } else {
-        return jsonResponse({ status: "error", message: "ไม่พบรหัสการส่งงานนี้ในระบบ" });
-      }
-    }
-
-    // ---------------------------------------------------------------------
-    // 6. ACTION: teacherLogin (ตรวจสอบรหัสผ่านคุณครู)
-    // ---------------------------------------------------------------------
-    if (action === "teacherLogin") {
-      const inputPin = String(payload.pin || "").trim();
-      const currentPin = getTeacherPinFromConfig(ss);
-
-      if (inputPin === currentPin) {
-        return jsonResponse({ status: "success", message: "เข้าสู่ระบบคุณครูสำเร็จ" });
-      } else {
-        return jsonResponse({ status: "error", message: "รหัสผ่านคุณครูไม่ถูกต้อง" });
-      }
-    }
-
-    // ---------------------------------------------------------------------
-    // 7. ACTION: updateTeacherPin (เปลี่ยนรหัสผ่านคุณครู)
-    // ---------------------------------------------------------------------
-    if (action === "updateTeacherPin") {
-      const oldPin = String(payload.oldPin || "").trim();
-      const newPin = String(payload.newPin || "").trim();
-      const currentPin = getTeacherPinFromConfig(ss);
-
-      if (oldPin !== currentPin) {
-        return jsonResponse({ status: "error", message: "รหัสผ่านเดิมไม่ถูกต้อง" });
-      }
-      if (!newPin || newPin.length < 4) {
-        return jsonResponse({ status: "error", message: "รหัสผ่านใหม่ต้องมีความยาวอย่างน้อย 4 ตัวอักษร" });
-      }
-
-      setTeacherPinInConfig(ss, newPin);
-      return jsonResponse({ status: "success", message: "เปลี่ยนรหัสผ่านคุณครูสำเร็จแล้ว" });
-    }
-
-    return jsonResponse({ status: "error", message: "ไม่รู้จักคำสั่ง action ที่ระบุ" });
-
-  } catch (error) {
-    return jsonResponse({ status: "error", message: error.toString() });
-  }
-}
-
-/**
- * =========================================================================
- * GET REQUEST ROUTER (เรียกดูข้อมูลเพื่อแสดงผล)
- * =========================================================================
- */
-function doGet(e) {
-  try {
-    const action = (e && e.parameter && e.parameter.action) || "ping";
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
-
-    // 1. ตรวจสอบการเชื่อมต่อ (Ping)
-    if (action === "ping") {
-      return jsonResponse({
-        status: "ok",
-        message: "เชื่อมต่อกับระบบ Google Sheet TWP สำเร็จสมบูรณ์",
-        version: "2.0.0",
-        time: Utilities.formatDate(new Date(), "Asia/Bangkok", "yyyy-MM-dd HH:mm:ss")
-      });
-    }
-
-    // ดึงประวัติการเข้าสู่ระบบ (สำหรับแท็บ Login_Logs ใน Dashboard ครู)
-    if (action === "getLoginLogs") {
-      const sheetLogins = ss.getSheetByName(SHEET_LOGIN_LOGS);
-      if (!sheetLogins) return jsonResponse({ status: "success", logs: [] });
-
-      const data = sheetLogins.getDataRange().getValues();
-      const logs = [];
-      for (let i = 1; i < data.length; i++) {
-        const row = data[i];
-        logs.push({
-          timestamp: row[0],
-          studentId: row[1],
-          studentName: row[2],
-          email: row[3],
-          school: row[4],
-          gradeClass: row[5],
-          loginType: row[6],
-          status: row[7]
-        });
-      }
-      return jsonResponse({ status: "success", logs: logs });
-    }
-
-    // 2. ดึงรายการผลคะแนนทั้งหมด (สำหรับ Dashboard ครู)
-    if (action === "getSubmissions") {
-      const sheetScores = ss.getSheetByName(SHEET_SCORES);
-      if (!sheetScores) return jsonResponse({ status: "success", submissions: [] });
-
-      const data = sheetScores.getDataRange().getValues();
-      const rows = [];
-      for (let i = 1; i < data.length; i++) {
-        const row = data[i];
-        rows.push({
-          timestamp: row[0],
-          submissionId: row[1],
-          email: row[2],
-          studentName: row[3],
-          school: row[4],
-          gradeClass: row[5],
-          studentNo: row[6],
-          unit: row[7],
-          score: row[8],
-          totalScore: row[9],
-          percentage: row[10],
-          status: row[11],
-          studentNote: row[12],
-          teacherFeedback: row[13],
-          teacherFeedbackDate: row[14],
-          answers: row[15]
-        });
-      }
-      return jsonResponse({ status: "success", submissions: rows });
-    }
-
-    // 3. ดึงรายชื่อนักเรียนทั้งหมด (ผสานรวมระหว่าง Students_DB และ Name_base)
-    if (action === "getStudents") {
-      const sheetStudents = ss.getSheetByName(SHEET_STUDENTS);
-      const studentMap = {};
-
-      if (sheetStudents) {
-        const data = sheetStudents.getDataRange().getValues();
-        for (let i = 1; i < data.length; i++) {
-          const row = data[i];
-          const email = String(row[5] || "").trim().toLowerCase();
-          if (email) {
-            studentMap[email] = {
-              studentId: row[0],
-              name: row[1],
-              school: row[2],
-              gradeClass: row[3],
-              studentNo: row[4],
-              email: row[5],
-              hasPassword: !!row[6],
-              status: row[7] || "Active",
-              createdAt: row[8]
-            };
-          }
-        }
-      }
-
-      // ผสานรวมกับข้อมูลล่าสุดจากแท็บ Name_base (หากครูแก้ไขชื่อ/โรงเรียนใน Name_base)
-      const nameBaseStudents = getStudentsFromNameBase(ss);
-      nameBaseStudents.forEach(nb => {
-        const email = (nb.email || "").toLowerCase().trim();
-        if (email) {
-          if (studentMap[email]) {
-            // อัปเดตข้อมูลตาม Name_base ล่าสุด
-            studentMap[email].name = nb.name || studentMap[email].name;
-            studentMap[email].school = nb.school || studentMap[email].school;
-            studentMap[email].gradeClass = nb.gradeClass || studentMap[email].gradeClass;
-            if (nb.studentNo) studentMap[email].studentNo = nb.studentNo;
-          } else {
-            // เพิ่มรายชื่อใหม่ที่เพิ่งเพิ่มใน Name_base
-            studentMap[email] = {
-              studentId: nb.studentId,
-              name: nb.name,
-              school: nb.school,
-              gradeClass: nb.gradeClass,
-              studentNo: nb.studentNo,
-              email: nb.email,
-              hasPassword: false,
-              status: "Active",
-              createdAt: "ซิงค์จาก Name_base"
-            };
-          }
-        }
-      });
-
-      const students = Object.values(studentMap);
-      return jsonResponse({ status: "success", students: students });
-    }
-
-    // 4. ดึงรายชื่อเกียรติบัตรที่ออกแล้วทั้งหมด
-    if (action === "getCertificates") {
-      const sheetCerts = ss.getSheetByName(SHEET_CERTS);
-      if (!sheetCerts) return jsonResponse({ status: "success", certificates: [] });
-
-      const data = sheetCerts.getDataRange().getValues();
-      const certs = [];
-      for (let i = 1; i < data.length; i++) {
-        const row = data[i];
-        certs.push({
-          certId: row[0],
-          email: row[1],
-          studentName: row[2],
-          school: row[3],
-          gradeClass: row[4],
-          completedUnits: row[5],
-          averageScore: row[6],
-          issueDate: row[7],
-          emailStatus: row[8],
-          certLink: row[9]
-        });
-      }
-      return jsonResponse({ status: "success", certificates: certs });
-    }
-
-    // 5. ตรวจสอบความคืบหน้ารายบุคคลจากอีเมล (Student Progress Check)
-    if (action === "checkStudentProgress") {
-      const email = String(e.parameter.email || "").trim().toLowerCase();
-      if (!email) return jsonResponse({ status: "error", message: "กรุณาระบุอีเมล" });
-
-      const progress = getStudentUnitProgress(ss, email);
-      return jsonResponse({ status: "success", email: email, progress: progress });
-    }
-
-    return jsonResponse({ status: "error", message: "ไม่รู้จักคำสั่ง action ที่ระบุ" });
-
-  } catch (error) {
-    return jsonResponse({ status: "error", message: error.toString() });
-  }
-}
-
-/**
- * =========================================================================
- * HELPER FUNCTIONS (ฟังก์ชันสนับสนุน)
- * =========================================================================
- */
-
-/**
- * ดึงสถานะความคืบหน้าของแต่ละ Unit ของนักเรียนคนใดคนหนึ่ง
- */
-function getStudentUnitProgress(ss, email) {
-  const sheetScores = ss.getSheetByName(SHEET_SCORES);
-  const unitsCompleted = {
-    unit5: false,
-    unit6: false,
-    unit7: false,
-    unit8: false
-  };
-  const unitScores = {};
-
-  if (sheetScores) {
-    const data = sheetScores.getDataRange().getValues();
-    for (let i = 1; i < data.length; i++) {
-      const row = data[i];
-      const rowEmail = String(row[2] || "").trim().toLowerCase();
-      const rowUnit = String(row[7] || "");
-      const rowPct = parseFloat(row[10]) || 0;
-      const rowStatus = String(row[11] || "");
-
-      if (rowEmail === email && rowStatus !== "เลิกทำก่อน") {
-        if (rowUnit.includes("Unit 5") || rowUnit.includes("บทที่ 5")) {
-          unitsCompleted.unit5 = true;
-          unitScores.unit5 = Math.max(unitScores.unit5 || 0, rowPct);
-        }
-        if (rowUnit.includes("Unit 6") || rowUnit.includes("บทที่ 6")) {
-          unitsCompleted.unit6 = true;
-          unitScores.unit6 = Math.max(unitScores.unit6 || 0, rowPct);
-        }
-        if (rowUnit.includes("Unit 7") || rowUnit.includes("บทที่ 7")) {
-          unitsCompleted.unit7 = true;
-          unitScores.unit7 = Math.max(unitScores.unit7 || 0, rowPct);
-        }
-        if (rowUnit.includes("Unit 8") || rowUnit.includes("บทที่ 8")) {
-          unitsCompleted.unit8 = true;
-          unitScores.unit8 = Math.max(unitScores.unit8 || 0, rowPct);
-        }
-      }
-    }
-  }
-
-  // ตรวจสอบว่าได้รับเกียรติบัตรหรือยัง
-  let certInfo = null;
-  const sheetCerts = ss.getSheetByName(SHEET_CERTS);
-  if (sheetCerts) {
-    const cData = sheetCerts.getDataRange().getValues();
-    for (let i = 1; i < cData.length; i++) {
-      if (String(cData[i][1]).trim().toLowerCase() === email) {
-        certInfo = {
-          certId: cData[i][0],
-          avgScore: cData[i][6],
-          issueDate: cData[i][7],
-          emailStatus: cData[i][8]
-        };
-        break;
-      }
-    }
-  }
-
-  const completedCount = Object.values(unitsCompleted).filter(Boolean).length;
-
-  return {
-    units: unitsCompleted,
-    scores: unitScores,
-    completedCount: completedCount,
-    isAllCompleted: completedCount === 4,
-    certificate: certInfo
-  };
-}
-
-/**
- * ตรวจสอบและสร้างรายการในชีต Certificates เมื่อนักเรียนทำครบทุก Unit
- */
-function checkAndIssueCertificate(ss, email, studentName, school, gradeClass) {
-  const progress = getStudentUnitProgress(ss, email);
-  if (!progress.isAllCompleted) return null;
-
-  const sheetCerts = ss.getSheetByName(SHEET_CERTS);
-  if (!sheetCerts) return null;
-
-  // ตรวจสอบว่าเคยออกเกียรติบัตรแล้วหรือยัง
-  const certData = sheetCerts.getDataRange().getValues();
-  for (let i = 1; i < certData.length; i++) {
-    if (String(certData[i][1]).trim().toLowerCase() === email) {
-      return {
-        certId: certData[i][0],
-        avgScore: certData[i][6],
-        issueDate: certData[i][7],
-        isExisting: true
-      };
-    }
-  }
-
-  // คำนวณคะแนนเฉลี่ยรวม
-  const scores = Object.values(progress.scores);
-  const avg = scores.length > 0 ? (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1) + "%" : "100.0%";
-
-  const now = new Date();
-  const yearBE = now.getFullYear() + 543;
-  const certId = "CERT-TWP-" + yearBE + "-" + Math.floor(1000 + Math.random() * 9000);
-  const issueDate = Utilities.formatDate(now, "Asia/Bangkok", "yyyy-MM-dd HH:mm:ss");
-
-  const row = [
-    certId,
-    email,
-    studentName,
-    school,
-    gradeClass,
-    "ครบ 4 บทเรียน (Units 5, 6, 7, 8)",
-    avg,
-    issueDate,
-    "พร้อมส่ง (Ready)",
-    ""
-  ];
-  sheetCerts.appendRow(row);
-
-  return {
-    certId: certId,
-    avgScore: avg,
-    issueDate: issueDate,
-    isNew: true
-  };
-}
-
-/**
- * ดึงรหัสผ่านครูจากชีต Teacher_Config (ค่าเริ่มต้น: 1234)
- */
-function getTeacherPinFromConfig(ss) {
-  const sheetConfig = ss.getSheetByName(SHEET_CONFIG);
-  if (!sheetConfig) return "1234";
-
-  const data = sheetConfig.getDataRange().getValues();
-  for (let i = 1; i < data.length; i++) {
-    if (String(data[i][0]).trim() === "TEACHER_PIN") {
-      return String(data[i][1]).trim();
-    }
-  }
-  return "1234";
-}
-
-/**
- * บันทึกรหัสผ่านครูใหม่ในชีต Teacher_Config
- */
-function setTeacherPinInConfig(ss, newPin) {
-  let sheetConfig = ss.getSheetByName(SHEET_CONFIG);
-  if (!sheetConfig) {
-    setupAllSheets();
-    sheetConfig = ss.getSheetByName(SHEET_CONFIG);
-  }
-
-  const data = sheetConfig.getDataRange().getValues();
-  for (let i = 1; i < data.length; i++) {
-    if (String(data[i][0]).trim() === "TEACHER_PIN") {
-      sheetConfig.getRange(i + 1, 2).setValue(newPin);
-      return;
-    }
-  }
-  sheetConfig.appendRow(["TEACHER_PIN", newPin, "รหัสผ่านเข้าใช้งาน Dashboard คุณครู"]);
-}
-
-/**
- * Helper ส่งค่าตอบกลับเป็น JSON Format
- */
-/**
- * บันทึกประวัติการเข้าใช้งานระบบของนักเรียนลงในแท็บ Login_Logs (New Tab Sheet ในไฟล์เดียวกัน)
- */
-/**
- * ดึงและแมปข้อมูลนักเรียนจากแท็บ Name_base อัตโนมัติ (Dynamic Column Detection)
- * เพื่อใช้เป็นฐานตรวจสอบการเข้าระบบร่วมกับ Students_DB
- */
-function getStudentsFromNameBase(ss) {
-  const sheetNameBase = ss.getSheetByName(SHEET_NAME_BASE);
-  if (!sheetNameBase) return [];
-
-  const data = sheetNameBase.getDataRange().getValues();
-  if (data.length < 2) return [];
-
-  const headers = data[0].map(h => String(h || "").trim().toLowerCase());
-  let colEmail = -1, colName = -1, colSchool = -1, colGrade = -1, colNo = -1, colId = -1;
-
-  headers.forEach((h, idx) => {
-    if (colEmail === -1 && (h.includes("email") || h.includes("อีเมล") || h.includes("mail"))) colEmail = idx;
-    if (colName === -1 && (h.includes("ชื่อ") || h.includes("name") || h.includes("fullname"))) colName = idx;
-    if (colSchool === -1 && (h.includes("โรงเรียน") || h.includes("school") || h.includes("สถานศึกษา"))) colSchool = idx;
-    if (colGrade === -1 && (h.includes("ชั้น") || h.includes("grade") || h.includes("ระดับชั้น"))) colGrade = idx;
-    if (colNo === -1 && (h.includes("เลขที่") || h === "no" || h.includes("ลำดับ"))) colNo = idx;
-    if (colId === -1 && (h.includes("รหัส") || h === "id" || h.includes("studentid"))) colId = idx;
-  });
-
-  // Fallback: ตรวจหาคอลัมน์ที่มีเครื่องหมาย @
-  if (colEmail === -1) {
-    for (let c = 0; c < headers.length; c++) {
-      if (data.length > 1 && String(data[1][c]).includes("@")) {
-        colEmail = c;
-        break;
-      }
-    }
-  }
-
-  const students = [];
-  for (let i = 1; i < data.length; i++) {
-    const row = data[i];
-    const email = colEmail !== -1 ? String(row[colEmail] || "").trim().toLowerCase() : "";
-    const name = colName !== -1 ? String(row[colName] || "").trim() : "";
-    const school = colSchool !== -1 ? String(row[colSchool] || "").trim() : "โรงเรียนในโครงการ";
-    const gradeClass = colGrade !== -1 ? String(row[colGrade] || "").trim() : "ม.1";
-    const studentNo = colNo !== -1 ? String(row[colNo] || "").trim() : String(i);
-    const studentId = colId !== -1 ? String(row[colId] || "").trim() : ("STD-" + String(i).padStart(3, "0"));
-
-    if (email || name) {
-      students.push({
-        studentId: studentId,
-        name: name || ("นักเรียนลำดับที่ " + i),
-        school: school,
-        gradeClass: gradeClass,
-        studentNo: studentNo,
-        email: email,
-        source: "Name_base"
-      });
-    }
-  }
-  return students;
-}
-
-function recordLoginLog(ss, student, loginType) {
-  try {
-    let sheetLogins = ss.getSheetByName(SHEET_LOGIN_LOGS);
-    if (!sheetLogins) {
-      sheetLogins = ss.insertSheet(SHEET_LOGIN_LOGS);
-      const loginHeaders = [
-        "วันเวลาที่เข้าระบบ (Timestamp)",
-        "รหัสนักเรียน (StudentID)",
-        "ชื่อ-นามสกุล (FullName)",
-        "อีเมล (Email)",
-        "โรงเรียน (School)",
-        "ระดับชั้น/ห้อง (GradeClass)",
-        "ประเภทการเข้า (LoginType)",
-        "สถานะการเข้าสู่ระบบ (Status)"
-      ];
-      sheetLogins.appendRow(loginHeaders);
-      formatHeaderRow(sheetLogins, loginHeaders.length, "#0D9488");
-    }
-
-    const timestamp = Utilities.formatDate(new Date(), "Asia/Bangkok", "yyyy-MM-dd HH:mm:ss");
-    sheetLogins.appendRow([
-      timestamp,
-      student.studentId || "-",
-      student.name || "-",
-      student.email || "-",
-      student.school || "-",
-      student.gradeClass || "-",
-      loginType || "เข้าสู่ระบบ",
-      "สำเร็จ (Online)"
-    ]);
-  } catch (err) {
-    Logger.log("Error recording login log: " + err.toString());
-  }
-}
-
-function jsonResponse(obj) {
-  return ContentService.createTextOutput(JSON.stringify(obj))
-    .setMimeType(ContentService.MimeType.JSON);
-}
-
-</script>
 </body>
 </html>
