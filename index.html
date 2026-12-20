@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com;">
   <title>Get INVOLVED! ม.1 - แบบฝึกหัดภาษาอังกฤษออนไลน์ (ทวพ.)</title>
-  <link rel="icon" type="image/png" href="assets/twp-nex-logo.png?v=2.1.0">
+  <link rel="icon" type="image/png" href="twp-nex-logo.png?v=2.1.0">
   <meta name="description" content="ระบบแบบฝึกหัดภาษาอังกฤษออนไลน์ Get INVOLVED! ม.1 สำนักพิมพ์ไทยวัฒนาพานิช (TWP)">
   <meta property="og:title" content="Get INVOLVED! ม.1 - แบบฝึกหัดภาษาอังกฤษออนไลน์ (ทวพ.)">
   <meta property="og:description" content="ระบบแบบฝึกหัดภาษาอังกฤษออนไลน์ ม.1 พร้อมระบบออกเกียรติบัตรอิเล็กทรอนิกส์ (E-Certificate) อัตโนมัติ">
-  <meta property="og:image" content="assets/twp-nex-logo.png?v=2.1.0">
+  <meta property="og:image" content="twp-nex-logo.png?v=2.1.0">
 
   
   <!-- Google Fonts: Prompt & Sarabun -->
@@ -18,10 +18,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&family=Source+Code+Pro:wght@500;600;700&display=swap" rel="stylesheet">
   
     <!-- SheetJS (Excel Parser) for Teacher Import -->
-  <script src="assets/config.js?v=2.1.0"></script>
-  <script src="assets/units-data.js?v=2.1.0"></script>
-  <script src="assets/gas-client.js?v=2.1.0"></script>
-  <script src="assets/xlsx.full.min.js?v=2.1.0"></script>
+  <script src="config.js?v=2.1.0"></script>
+  <script src="units-data.js?v=2.1.0"></script>
+  <script src="gas-client.js?v=2.1.0"></script>
+  <script src="xlsx.full.min.js?v=2.1.0"></script>
   <script>
     if (typeof XLSX === 'undefined') {
       document.write('<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"><\/script>');
@@ -112,7 +112,7 @@
       <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('landing')">
         <!-- TWP Logo -->
         <div class="h-11 sm:h-12 px-3 rounded-2xl bg-white border border-slate-200 flex items-center justify-center overflow-hidden shadow-sm flex-shrink-0">
-          <img src="assets/twp-nex-logo.png?v=2.1.0" alt="TWP nex" class="h-7 sm:h-8 w-auto object-contain" onerror="this.outerHTML='<span class=\'text-blue-700 font-extrabold text-sm\'>TWP nex</span>'">
+          <img src="twp-nex-logo.png?v=2.1.0" alt="TWP nex" class="h-7 sm:h-8 w-auto object-contain" onerror="if(!this.dataset.step){this.dataset.step='1';this.src='twp-logo.png?v=2.1.0';}else if(this.dataset.step==='1'&&window.TWP_APP_CONFIG&&window.TWP_APP_CONFIG.LOGO_BASE64){this.dataset.step='2';this.src=window.TWP_APP_CONFIG.LOGO_BASE64;}else{this.style.display='none';}">
         </div>
         
         <!-- Get Involved Logo / Title -->
@@ -1617,7 +1617,7 @@
   <footer class="bg-white border-t border-slate-200 py-6 px-4 mt-auto">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-slate-500">
       <div class="flex items-center gap-2">
-        <img src="assets/twp-nex-logo.png?v=2.1.0" alt="TWP nex" class="h-7 w-auto object-contain" onerror="this.style.display='none'">
+        <img src="twp-nex-logo.png?v=2.1.0" alt="TWP nex" class="h-7 w-auto object-contain" onerror="if(!this.dataset.step){this.dataset.step='1';this.src='twp-logo.png?v=2.1.0';}else if(this.dataset.step==='1'&&window.TWP_APP_CONFIG&&window.TWP_APP_CONFIG.LOGO_BASE64){this.dataset.step='2';this.src=window.TWP_APP_CONFIG.LOGO_BASE64;}else{this.style.display='none';}">
         <span>บริษัท สำนักพิมพ์ ไทยวัฒนาพานิช จำกัด (TWP) &copy; 2026 สงวนลิขสิทธิ์</span>
       </div>
       <div class="flex items-center gap-3 text-slate-400 flex-wrap justify-center">
